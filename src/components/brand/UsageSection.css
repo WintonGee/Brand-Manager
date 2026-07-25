@@ -1,0 +1,22 @@
+pre.code-block {
+  background: var(--slate-900);
+  color: var(--slate-100);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+pre.code-block .cmt {
+  color: var(--slate-500);
+}
+pre.code-block .str {
+  color: var(--cerulean-400);
+}
+
+.usage-note {
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-width: 60ch;
+}
