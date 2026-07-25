@@ -3,7 +3,7 @@
   "name": "Winton Gee",
   "domain": "wintongee.com",
   "brandKitUrl": "https://brand.wintongee.com",
-  "lastUpdated": "2026-07-23",
+  "lastUpdated": "2026-07-25",
   "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This edition retires the sage-green identity in favor of a cerulean-blue system sourced from a client-provided brand guideline document: a cool, confident palette (cerulean, sky, mint, slate) paired with a rounded geometric display face and a fingerprint/swirl mark.",
   "usage": {
     "globalCss": "https://brand.wintongee.com/global.css",
@@ -11,6 +11,15 @@
     "socialImage": "https://brand.wintongee.com/og-image.png",
     "favicon": "https://brand.wintongee.com/favicon-32.png",
     "webManifest": "https://brand.wintongee.com/site.webmanifest"
+  },
+  "stack": {
+    "note": "This is the default starting stack for NEW wintongee.com projects that need a real app (not just a static page) — so the framework/styling/component-library choice isn't re-made from scratch each time. It is independent of the usage.globalCss drop-in above: any project, in any stack, can still link global.css directly with zero build step. Reach for this section when scaffolding a new project from zero; the brand.wintongee.com site itself (this repo) is the reference implementation of it.",
+    "framework": "Vite + React + TypeScript",
+    "styling": "Tailwind CSS v4",
+    "components": "shadcn/ui — Radix UI primitives (accessibility/behavior) + class-variance-authority (variants) + Tailwind (styling), copied into the repo as owned code via `npx shadcn add <component>`. Variant names follow this kit's own vocabulary instead of shadcn's stock defaults: Button uses primary/secondary/ghost (matching global.css's .btn-primary/.btn-secondary/.btn-ghost); Badge uses neutral/success/warning/error/info.",
+    "tokenBridge": "Tailwind's @theme block maps utility names to global.css's existing CSS custom properties (e.g. --color-brand-primary: var(--color-primary)) instead of restating hex values, so global.css stays the single source of truth for color/type/spacing even inside the React app. Dark mode stays attribute-based (data-theme on <html>) via a Tailwind custom dark variant, not shadcn's class-based convention.",
+    "deployment": "Cloudflare Workers static assets (wrangler.jsonc, assets.directory pointed at the Vite build output directory, e.g. ./dist)",
+    "referenceImplementation": "https://github.com/WintonGee/Brand-Manager"
   },
   "logo": {
     "concept": "A compass-drawn fingerprint/swirl icon built entirely from rounded line segments, used standalone with no wordmark baked into the artwork. Supplied as raster (PNG) artwork only, in five fixed colorways: cerulean (primary, for light surfaces), whisper (near-white, for dark surfaces), plus mint, sky, and slate as accent variants. On the page it is always paired live with the 'Winton Gee' wordmark set in Baloo 2 (HTML text, not baked into the image) rather than a combined lockup file.",
