@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "../public/global.css" layer(base);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-brand-bg: var(--color-bg);
+  --color-brand-surface: var(--color-surface);
+  --color-brand-text: var(--color-text);
+  --color-brand-text-muted: var(--color-text-muted);
+  --color-brand-border: var(--color-border);
+  --color-brand-border-strong: var(--color-border-strong);
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-hover: var(--color-primary-hover);
+  --color-brand-primary-text: var(--color-primary-text);
+  --color-brand-accent: var(--color-accent);
+  --color-brand-accent-hover: var(--color-accent-hover);
+  --color-brand-cerulean-100: var(--cerulean-100);
+  --color-brand-slate-100: var(--slate-100);
+  --color-brand-slate-700: var(--slate-700);
+  --color-brand-success-100: var(--success-100);
+  --color-brand-success-700: var(--success-700);
+  --color-brand-warning-100: var(--warning-100);
+  --color-brand-warning-700: var(--warning-700);
+  --color-brand-error-100: var(--error-100);
+  --color-brand-error-700: var(--error-700);
+  --color-brand-info-100: var(--info-100);
+  --color-brand-info-700: var(--info-700);
+  --radius-brand-md: var(--radius-md);
+  --radius-brand-full: var(--radius-full);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.section {
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-head {
+  margin-bottom: var(--space-8);
+}
+
+.section-head h2 {
+  font-size: var(--text-3xl);
+}
+
+.section-head p {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  max-width: 60ch;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.chip strong {
+  color: var(--color-primary);
+}
