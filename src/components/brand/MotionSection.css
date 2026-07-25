@@ -1,0 +1,51 @@
+.motion-group {
+  margin-bottom: var(--space-8);
+}
+.motion-group:last-child {
+  margin-bottom: 0;
+}
+.motion-group h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.motion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.motion-demo {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.motion-track {
+  position: relative;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+}
+
+.motion-pill {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: calc(2rem - 2 * var(--space-1));
+  height: calc(2rem - 2 * var(--space-1));
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition: left var(--dur, var(--duration-base)) var(--ease, var(--ease-standard));
+}
+.motion-demo:hover .motion-pill {
+  left: calc(100% - 2rem + var(--space-1));
+}
+
+.motion-label {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

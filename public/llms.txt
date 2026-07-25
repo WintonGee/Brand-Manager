@@ -2,12 +2,14 @@
 
 > Design system and brand voice for Winton Gee's personal software projects: an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This page is the source of truth for color, type, spacing, and voice. Read it before styling or writing copy for any of his projects.
 
+Version 3.0.0 (2026-07-25). Requires Baseline 2024 browsers (`light-dark()`, `color-mix()`); consumers on older browsers should pin v2.
+
 Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OKLCH scale, paired with a sky-blue secondary, a mint success color, and a cool slate neutral. Display type is Baloo 2 (logo, headings); body/UI text is Inter; JetBrains Mono handles code and data. Voice is grounded, precise, plain, and quietly warm — no hype, no exclamation points, no em dashes.
 
 ## Files
 
 - [brand.json](https://brand.wintongee.com/brand.json): Full machine-readable spec — logo assets and usage rules, every color scale (cerulean/sky/mint/slate, 50–950), semantic colors, type scale, spacing scale, radius, shadows, the complete voice/tone rules with sample copy, and (in `stack`) the default framework/styling/component choices for new projects. Fetch this for structured data.
-- [global.css](https://brand.wintongee.com/global.css): Drop-in CSS custom properties + minimal reset + a few primitives (`.btn`, `.card`, `.badge`). Link it directly in a new project, any stack, framework or none — no build step.
+- [global.css](https://brand.wintongee.com/global.css): Drop-in CSS custom properties + minimal reset + primitives (`.btn`, `.card`, `.badge`, `.input`, `.alert`, `.kbd`). Link it directly in a new project, any stack, framework or none — no build step. v3 adds token groups for tracking, fluid display type (`--text-fluid-*`), motion (`--duration-*`, `--ease-*`), z-index (`--z-*`), focus ring (`--focus-ring-*`), and functional colors (`--color-scrim`, `--color-selection-bg`). Load fonts with the variable-Inter URL: `https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap`.
 - [logo-mark.png](https://brand.wintongee.com/logo-mark.png) / [logo-mark-dark.png](https://brand.wintongee.com/logo-mark-dark.png): The brand mark — a fingerprint/swirl icon with no wordmark baked in, in cerulean (light backgrounds) and whisper (dark backgrounds). Accent colorways also available: `logo-mark-mint.png`, `logo-mark-skyblue.png`, `logo-mark-slate.png`. Raster only — no vector source exists for this mark. Pair it live with the "Winton Gee" wordmark set in Baloo 2 rather than a combined lockup file.
 - [Brand kit site](https://brand.wintongee.com/): Human-readable showcase of the same system.
 
@@ -20,7 +22,7 @@ Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OK
 - Fonts: `"Baloo 2"` for the logo wordmark and H1–H3, `"Inter"` for body/subheadings/captions/UI labels, `"JetBrains Mono"` for anything code- or number-shaped.
 - Radius default: 10px (`--radius-md`). Corners are soft, not sharp, not pill-shaped by default.
 - Shadows are cool-tinted (`rgba(26,39,52,...)`), never pure black.
-- Dark mode is built in: tokens follow `prefers-color-scheme` automatically, or set `data-theme="light"`/`"dark"` on `<html>` to override. Semantic colors (success/warning/error/info) have separate light/dark tint+text pairs — see `brand.json`.
+- Dark mode is built in: tokens follow `prefers-color-scheme` automatically, or set `data-theme="light"`/`"dark"` on `<html>` to override. Both paths run through one mechanism: `color-scheme` on `:root` plus `light-dark()` per token, so system and forced modes resolve identically. Semantic colors (success/warning/error/info) have separate light/dark tint+text pairs — see `brand.json`.
 - Copy is short, active-voice, sentence case. No exclamation points, no emoji, no "simply"/"just"/"seamless".
 - Full token values and rationale: see [brand.json](https://brand.wintongee.com/brand.json).
 

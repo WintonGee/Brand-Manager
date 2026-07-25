@@ -13,9 +13,9 @@ header.hero {
 }
 
 .wordmark {
-  font-size: clamp(2.5rem, 6vw, var(--text-5xl));
+  font-size: var(--text-fluid-5xl);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-tight);
   margin-top: var(--space-3);
 }
 

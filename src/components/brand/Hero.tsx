@@ -24,6 +24,9 @@ export function Hero() {
         <a className="chip" href="/brand.json">
           <strong>Full spec</strong> — /brand.json
         </a>
+        <a className="chip" href="https://github.com/WintonGee/Brand-Manager/blob/main/CHANGELOG.md">
+          <strong>v3.0.0</strong> · changelog
+        </a>
       </div>
 
       <div className="curl-box">

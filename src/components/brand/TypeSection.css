@@ -19,6 +19,28 @@
   color: var(--color-text-muted);
   white-space: nowrap;
 }
+.type-row .label-fluid {
+  white-space: normal;
+  text-align: right;
+}
+.type-row .sample-body {
+  font-weight: var(--weight-regular);
+  font-size: var(--text-lg);
+}
+
+.type-block {
+  margin-top: var(--space-10);
+}
+.type-block h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-1);
+}
+.type-block .role {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+  max-width: 65ch;
+}
 
 .font-cards {
   display: grid;

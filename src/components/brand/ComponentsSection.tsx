@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { SEMANTIC_ALERTS } from "@/data/colors";
 import "./ComponentsSection.css";
 
 export function ComponentsSection() {
@@ -8,7 +9,7 @@ export function ComponentsSection() {
     <section id="components" className="section container">
       <div className="section-head">
         <h2>Components</h2>
-        <p>Primitives shipped in global.css — buttons, badges, cards. Rendered live, not screenshots.</p>
+        <p>Primitives shipped in global.css: buttons, badges, cards, inputs, alerts, and keyboard keys. Rendered live, not screenshots.</p>
       </div>
 
       <div className="component-grid">
@@ -36,6 +37,30 @@ export function ComponentsSection() {
             This box is a shadcn <code>Card</code> — surface color, border,
             radius-lg, shadow-sm, styled from the same brand tokens as
             global.css's <code>.card</code>.
+          </p>
+        </Card>
+        <Card>
+          <h4>Input</h4>
+          <div className="stack-col">
+            <input className="input" type="email" placeholder="you@example.com" aria-label="Email" />
+            <input className="input" type="text" placeholder="Disabled" aria-label="Disabled input" disabled />
+          </div>
+        </Card>
+        <Card>
+          <h4>Alerts</h4>
+          <div className="stack-col">
+            {SEMANTIC_ALERTS.map((alert) => (
+              <div key={alert.key} className={`alert alert-${alert.key}`}>
+                <strong>{alert.label}.</strong> {alert.message}
+              </div>
+            ))}
+          </div>
+        </Card>
+        <Card>
+          <h4>Keyboard key</h4>
+          <p className="card-note">
+            Press <kbd className="kbd">⌘</kbd> <kbd className="kbd">K</kbd> to
+            search, or <kbd className="kbd">Esc</kbd> to close.
           </p>
         </Card>
       </div>

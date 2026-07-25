@@ -1,5 +1,5 @@
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { COLOR_SCALES, SEMANTIC_ALERTS, type ColorStep } from "@/data/colors";
+import { COLOR_SCALES, SEMANTIC_ALERTS, FUNCTIONAL_COLORS, type ColorStep } from "@/data/colors";
 import "./ColorSection.css";
 
 function Swatch({ scale, step, hex }: { scale: string; step: string; hex: string }) {
@@ -90,6 +90,30 @@ export function ColorSection() {
             <div key={alert.key} className={`alert alert-${alert.key}`}>
               <strong>{alert.label}</strong>
               {alert.message} <code>{alert.hex}</code> on <code>{alert.bgHex}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="scale-block">
+        <h3>Functional</h3>
+        <p className="role">
+          Overlay, selection, and focus treatments. Derived from the core
+          scales with color-mix() and themed with light-dark(), so they
+          follow both system and data-theme dark mode.
+        </p>
+        <div className="functional-row">
+          {FUNCTIONAL_COLORS.map((color) => (
+            <div key={color.token} className="functional-swatch">
+              <span
+                className={`block${color.ring ? " ring-demo" : ""}`}
+                style={color.ring ? undefined : { background: `var(${color.token})` }}
+              />
+              <span className="meta">
+                <span className="step">{color.name}</span>
+                <span className="token">{color.token}</span>
+                <span className="hex">{color.value}</span>
+              </span>
             </div>
           ))}
         </div>

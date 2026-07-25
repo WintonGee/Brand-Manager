@@ -4,6 +4,7 @@ import { LogoSection } from "./components/brand/LogoSection";
 import { ColorSection } from "./components/brand/ColorSection";
 import { TypeSection } from "./components/brand/TypeSection";
 import { SpacingSection } from "./components/brand/SpacingSection";
+import { MotionSection } from "./components/brand/MotionSection";
 import { VoiceSection } from "./components/brand/VoiceSection";
 import { ComponentsSection } from "./components/brand/ComponentsSection";
 import { UsageSection } from "./components/brand/UsageSection";
@@ -23,6 +24,7 @@ function App() {
         <ColorSection />
         <TypeSection />
         <SpacingSection />
+        <MotionSection />
         <VoiceSection />
         <ComponentsSection />
         <UsageSection />

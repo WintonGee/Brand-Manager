@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { TYPE_SCALE } from "@/data/type-scale";
+import { TYPE_SCALE, TRACKING_SCALE, FLUID_SIZES } from "@/data/type-scale";
 import "./TypeSection.css";
 
 export function TypeSection() {
@@ -24,6 +24,48 @@ export function TypeSection() {
             </span>
             <span className="label">
               --text-{row.name} · {row.px}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="type-block">
+        <h3>Fluid display sizes</h3>
+        <p className="role">
+          Viewport-interpolated clamp() sizes for hero and section headings.
+          Body sizes above stay static.
+        </p>
+        {FLUID_SIZES.map((row) => (
+          <div key={row.name} className="type-row">
+            <span className="sample" style={{ fontSize: `var(${row.token})` }}>
+              {row.sample}
+            </span>
+            <span className="label label-fluid">
+              {row.token} · {row.clampValue}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="type-block">
+        <h3>Tracking</h3>
+        <p className="role">
+          Letter-spacing scale. Caps pairs with uppercase text for labels and
+          eyebrows.
+        </p>
+        {TRACKING_SCALE.map((row) => (
+          <div key={row.name} className="type-row">
+            <span
+              className="sample sample-body"
+              style={{
+                letterSpacing: `var(${row.token})`,
+                textTransform: row.uppercase ? "uppercase" : "none",
+              }}
+            >
+              {row.sample}
+            </span>
+            <span className="label">
+              {row.token} · {row.value}
             </span>
           </div>
         ))}

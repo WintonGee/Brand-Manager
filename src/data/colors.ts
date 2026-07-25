@@ -72,3 +72,16 @@ export const SEMANTIC_ALERTS: SemanticAlert[] = [
   { key: "error", label: "Error", message: "The entry could not be saved.", hex: "#C74D38", bgHex: "#F9EBE8" },
   { key: "info", label: "Info", message: "Exports run nightly at 2am.", hex: "#0079B2", bgHex: "#DEF1FF" },
 ];
+
+export interface FunctionalColor {
+  token: string;
+  name: string;
+  value: string;
+  ring?: boolean;
+}
+
+export const FUNCTIONAL_COLORS: FunctionalColor[] = [
+  { token: "--color-scrim", name: "Scrim", value: "slate-950 at 40%, black at 60% in dark" },
+  { token: "--color-selection-bg", name: "Selection", value: "cerulean-500 at 30%, 40% in dark" },
+  { token: "--focus-ring-color", name: "Focus ring", value: "2px solid primary, 2px offset", ring: true },
+];

@@ -3,11 +3,14 @@
   "name": "Winton Gee",
   "domain": "wintongee.com",
   "brandKitUrl": "https://brand.wintongee.com",
+  "version": "3.0.0",
   "lastUpdated": "2026-07-25",
+  "browserBaseline": "v3 uses light-dark() and color-mix() (Baseline 2024). Consumers on older browsers should pin v2.",
   "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This edition retires the sage-green identity in favor of a cerulean-blue system sourced from a client-provided brand guideline document: a cool, confident palette (cerulean, sky, mint, slate) paired with a rounded geometric display face and a fingerprint/swirl mark.",
   "usage": {
     "globalCss": "https://brand.wintongee.com/global.css",
-    "instructions": "Link global.css directly in any new project for ready-to-use design tokens (CSS custom properties) and a minimal reset/primitive set. No build step or npm install required.",
+    "instructions": "Link global.css directly in any new project for ready-to-use design tokens (CSS custom properties) and a minimal reset/primitive set (.btn, .card, .badge, .input, .alert, .kbd). No build step or npm install required. v3 adds tracking, fluid display type, motion, z-index, focus-ring, scrim, and selection tokens; pair it with the variable-Inter font link below.",
+    "fontLink": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap",
     "socialImage": "https://brand.wintongee.com/og-image.png",
     "favicon": "https://brand.wintongee.com/favicon-32.png",
     "webManifest": "https://brand.wintongee.com/site.webmanifest"
@@ -17,7 +20,7 @@
     "framework": "Vite + React + TypeScript",
     "styling": "Tailwind CSS v4",
     "components": "shadcn/ui — Radix UI primitives (accessibility/behavior) + class-variance-authority (variants) + Tailwind (styling), copied into the repo as owned code via `npx shadcn add <component>`. Variant names follow this kit's own vocabulary instead of shadcn's stock defaults: Button uses primary/secondary/ghost (matching global.css's .btn-primary/.btn-secondary/.btn-ghost); Badge uses neutral/success/warning/error/info.",
-    "tokenBridge": "Tailwind's @theme block maps utility names to global.css's existing CSS custom properties (e.g. --color-brand-primary: var(--color-primary)) instead of restating hex values, so global.css stays the single source of truth for color/type/spacing even inside the React app. Dark mode stays attribute-based (data-theme on <html>) via a Tailwind custom dark variant, not shadcn's class-based convention.",
+    "tokenBridge": "Tailwind's @theme block maps utility names to global.css's existing CSS custom properties (e.g. --color-brand-primary: var(--color-primary)) instead of restating hex values, so global.css stays the single source of truth for color/type/spacing even inside the React app. v3 extends the same brand- prefix bridge to tracking (--tracking-brand-*), fluid display sizes (--text-brand-fluid-*), motion (--transition-duration-brand-*, --ease-brand-*), and z-index (--z-index-brand-*). Dark mode stays attribute-based (data-theme on <html>) via a Tailwind custom dark variant, not shadcn's class-based convention.",
     "deployment": "Cloudflare Workers static assets (wrangler.jsonc, assets.directory pointed at the Vite build output directory, e.g. ./dist)",
     "referenceImplementation": "https://github.com/WintonGee/Brand-Manager"
   },
@@ -99,17 +102,20 @@
     },
     "accessibility": "All 600 steps meet WCAG AA (4.5:1) for white text at minimum (cerulean-600 4.78:1, sky-600 4.80:1, mint-600 4.55:1). All 700 steps meet or nearly meet AAA (7:1) on white (cerulean-700 7.20:1, sky-700 7.26:1, mint-700 6.92:1, slate-700 7.33:1). slate-900 on white is 15.18:1.",
     "themeAliases": {
+      "note": "Each alias is defined once in global.css via light-dark(); data-theme pins color-scheme instead of re-declaring tokens.",
       "light": {
         "bg": "#F5F5F5", "surface": "#FFFFFF", "text": "slate-900",
         "textMuted": "slate-700", "border": "slate-200", "borderStrong": "slate-300",
         "primary": "cerulean-600", "primaryHover": "cerulean-700", "primaryText": "#FFFFFF",
-        "accent": "sky-600", "accentHover": "sky-700"
+        "accent": "sky-600", "accentHover": "sky-700",
+        "scrim": "slate-950 at 40% (color-mix)", "selectionBg": "cerulean-500 at 30% (color-mix)"
       },
       "dark": {
         "bg": "slate-950", "surface": "slate-900", "text": "#F5F5F5",
         "textMuted": "slate-400", "border": "slate-800", "borderStrong": "slate-700",
         "primary": "cerulean-500", "primaryHover": "cerulean-400", "primaryText": "slate-950",
-        "accent": "sky-400", "accentHover": "sky-300"
+        "accent": "sky-400", "accentHover": "sky-300",
+        "scrim": "black at 60% (color-mix)", "selectionBg": "cerulean-500 at 40% (color-mix)"
       }
     }
   },
@@ -155,6 +161,17 @@
     "lineHeight": { "tight": 1.15, "normal": 1.5, "relaxed": 1.7 },
     "weight": { "light": 300, "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "extrabold": 800 }
   },
+  "tracking": {
+    "tight": "-0.02em", "snug": "-0.01em", "normal": "0", "wide": "0.02em", "caps": "0.08em",
+    "note": "Letter-spacing scale. tight suits display headings, caps pairs with uppercase text for labels and eyebrows."
+  },
+  "fluidType": {
+    "2xl": "clamp(1.5rem, 1.25rem + 1.25vw, 2rem)",
+    "3xl": "clamp(1.75rem, 1.35rem + 2vw, 2.5rem)",
+    "4xl": "clamp(2rem, 1.5rem + 2.5vw, 3rem)",
+    "5xl": "clamp(2.5rem, 1.75rem + 3.75vw, 4rem)",
+    "note": "Viewport-interpolated display sizes for hero and section headings, exposed as --text-fluid-*. Body sizes (typography.scale) stay static."
+  },
   "spacing": {
     "baseGrid": "4px",
     "scale": {
@@ -171,7 +188,25 @@
     "sm": "0 1px 2px rgba(26,39,52,0.06)",
     "md": "0 4px 12px rgba(26,39,52,0.08), 0 1px 2px rgba(26,39,52,0.06)",
     "lg": "0 12px 32px rgba(26,39,52,0.12), 0 2px 6px rgba(26,39,52,0.06)",
-    "note": "Cool-tinted (slate-900 base), not pure black, to match the cerulean/slate palette."
+    "dark": {
+      "sm": "0 1px 2px rgba(0,0,0,0.3)",
+      "md": "0 4px 12px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.3)",
+      "lg": "0 12px 32px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.3)"
+    },
+    "note": "Cool-tinted (slate-900 base), not pure black, to match the cerulean/slate palette. Dark variants use black at higher alpha; in global.css each shadow is one token whose layer colors swap via light-dark()."
+  },
+  "motion": {
+    "duration": { "fast": "120ms", "base": "200ms", "slow": "320ms" },
+    "easing": { "standard": "cubic-bezier(0.2, 0, 0, 1)", "out": "cubic-bezier(0.16, 1, 0.3, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" },
+    "reducedMotion": "A global prefers-reduced-motion rule collapses every animation and transition to 0.01ms, so the motion tokens are safe to use without extra guards."
+  },
+  "focusRing": {
+    "width": "2px", "offset": "2px", "color": "var(--color-primary)",
+    "note": "Consumed by the shared :focus-visible rule. The color follows the theme's primary, so the ring is cerulean-600 in light and cerulean-500 in dark."
+  },
+  "zIndex": {
+    "dropdown": 100, "sticky": 200, "overlay": 300, "modal": 400, "toast": 500,
+    "note": "Layering scale. Keep UI on these five rungs instead of inventing ad-hoc values."
   },
   "voice": {
     "essence": "Calm, precise software for daily life, built with engineering rigor and the cool confidence of cerulean and slate.",
