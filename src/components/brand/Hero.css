@@ -1,0 +1,81 @@
+header.hero {
+  padding-block: var(--space-16) var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.wordmark {
+  font-size: clamp(2.5rem, 6vw, var(--text-5xl));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-3);
+}
+
+.tagline {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  margin-top: var(--space-3);
+  max-width: 38ch;
+}
+
+.essence {
+  margin-top: var(--space-6);
+  max-width: 60ch;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+}
+
+.audience-strip {
+  margin-top: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.curl-box {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--slate-900);
+  color: var(--slate-100);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  max-width: fit-content;
+}
+.curl-box .prompt {
+  color: var(--cerulean-400);
+}
+.curl-box button {
+  background: transparent;
+  border: 1px solid var(--slate-700);
+  color: var(--slate-200);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.curl-box button:hover {
+  border-color: var(--cerulean-400);
+  color: var(--cerulean-400);
+}
+
+@media (max-width: 720px) {
+  header.hero {
+    padding-block: var(--space-10) var(--space-8);
+  }
+}
