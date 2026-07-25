@@ -1,0 +1,13 @@
+{
+  "name": "Winton Gee — Brand Kit",
+  "short_name": "Brand Kit",
+  "description": "Design system and brand voice for Winton Gee's personal software projects.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#007BA7",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

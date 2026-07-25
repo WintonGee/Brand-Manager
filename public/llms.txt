@@ -1,0 +1,29 @@
+# Winton Gee — Brand Kit
+
+> Design system and brand voice for Winton Gee's personal software projects: an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This page is the source of truth for color, type, spacing, and voice. Read it before styling or writing copy for any of his projects.
+
+Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OKLCH scale, paired with a sky-blue secondary, a mint success color, and a cool slate neutral. Display type is Baloo 2 (logo, headings); body/UI text is Inter; JetBrains Mono handles code and data. Voice is grounded, precise, plain, and quietly warm — no hype, no exclamation points, no em dashes.
+
+## Files
+
+- [brand.json](https://brand.wintongee.com/brand.json): Full machine-readable spec — logo assets and usage rules, every color scale (cerulean/sky/mint/slate, 50–950), semantic colors, type scale, spacing scale, radius, shadows, and the complete voice/tone rules with sample copy. Fetch this for structured data.
+- [global.css](https://brand.wintongee.com/global.css): Drop-in CSS custom properties + minimal reset + a few primitives (`.btn`, `.card`, `.badge`). Link it directly in a new project — no build step.
+- [logo-mark.png](https://brand.wintongee.com/logo-mark.png) / [logo-mark-dark.png](https://brand.wintongee.com/logo-mark-dark.png): The brand mark — a fingerprint/swirl icon with no wordmark baked in, in cerulean (light backgrounds) and whisper (dark backgrounds). Accent colorways also available: `logo-mark-mint.png`, `logo-mark-skyblue.png`, `logo-mark-slate.png`. Raster only — no vector source exists for this mark. Pair it live with the "Winton Gee" wordmark set in Baloo 2 rather than a combined lockup file.
+- [Brand kit site](https://brand.wintongee.com/): Human-readable showcase of the same system.
+
+## Quick rules for building or restyling one of his projects
+
+- Logo: use the provided mark files as-is — don't recolor, stretch, rotate, or redraw them. Keep clearspace equal to the mark's height on all sides; don't go below 40px (the linework is fine and blurs out below that).
+- Primary action color: cerulean-600 `#007BA7` (solid fill, white text). Hover: cerulean-700 `#005E81`.
+- Body background: whisper `#F5F5F5` (light) or slate-950 `#08111A` (dark) — never pure white/black.
+- Body text: slate-900 `#1A2734` (light) or whisper `#F5F5F5` (dark).
+- Fonts: `"Baloo 2"` for the logo wordmark and H1–H3, `"Inter"` for body/subheadings/captions/UI labels, `"JetBrains Mono"` for anything code- or number-shaped.
+- Radius default: 10px (`--radius-md`). Corners are soft, not sharp, not pill-shaped by default.
+- Shadows are cool-tinted (`rgba(26,39,52,...)`), never pure black.
+- Dark mode is built in: tokens follow `prefers-color-scheme` automatically, or set `data-theme="light"`/`"dark"` on `<html>` to override. Semantic colors (success/warning/error/info) have separate light/dark tint+text pairs — see `brand.json`.
+- Copy is short, active-voice, sentence case. No exclamation points, no emoji, no "simply"/"just"/"seamless".
+- Full token values and rationale: see [brand.json](https://brand.wintongee.com/brand.json).
+
+## Optional
+
+- [wintongee.com](https://wintongee.com): Portfolio and origin of the personal brand this kit formalizes.

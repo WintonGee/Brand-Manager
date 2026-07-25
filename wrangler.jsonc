@@ -1,0 +1,14 @@
+{
+  "name": "brand-kit",
+  "compatibility_date": "2026-07-23",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "brand.wintongee.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
