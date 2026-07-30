@@ -31,6 +31,16 @@ Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OK
 
 If you're building a new app from scratch rather than styling an existing one, default to the stack in `brand.json`'s `stack` field: Vite + React + TypeScript, Tailwind CSS v4, shadcn/ui (Radix + class-variance-authority) with this kit's own Button/Badge variant names, deployed as Cloudflare Workers static assets. [This repo](https://github.com/WintonGee/Brand-Manager) is the reference implementation — its Tailwind `@theme` block and shadcn component setup show exactly how to wire the token bridge. This only applies when scaffolding a real app; `global.css` alone (no build step) still works for anything else.
 
+## Installing brand pieces into an existing project
+
+The kit is also a shadcn registry, so components and tokens install with the shadcn CLI and land as owned code in the repo:
+
+```
+npx shadcn add https://brand.wintongee.com/r/brand-tokens.json
+```
+
+`brand-tokens` is the base item — it writes the cerulean/sky/mint/slate CSS variables, the font stacks, the default radius, and the WCAG 2.2 hit-area tokens into the project's stylesheet. Every other wintongee registry item depends on it. This is the additive path for a project that already exists; for a new project, scaffold from a starter template instead.
+
 ## Optional
 
 - [wintongee.com](https://wintongee.com): Portfolio and origin of the personal brand this kit formalizes.
