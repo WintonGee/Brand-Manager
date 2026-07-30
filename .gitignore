@@ -9,3 +9,6 @@ dist/
 
 # generated: major-versioned copy of global.css (scripts/build-versioned-css.mjs)
 public/v*/
+
+# generated: DTCG token export (scripts/build-dtcg-tokens.mjs)
+public/tokens.json

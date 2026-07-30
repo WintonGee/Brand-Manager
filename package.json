@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-versioned-css.mjs && tsc -b && vite build",
+    "build": "node scripts/build-versioned-css.mjs && node scripts/build-dtcg-tokens.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "lint": "biome lint .",
