@@ -204,6 +204,17 @@
     "width": "2px", "offset": "2px", "color": "var(--color-primary)",
     "note": "Consumed by the shared :focus-visible rule. The color follows the theme's primary, so the ring is cerulean-600 in light and cerulean-500 in dark."
   },
+  "a11y": {
+    "targetMin": "24px",
+    "targetMinComfortable": "44px",
+    "scrollOffset": "var(--space-16)",
+    "criteria": [
+      "2.5.8 Target Size (Minimum)",
+      "2.4.11 Focus Not Obscured (Minimum)",
+      "2.4.13 Focus Appearance"
+    ],
+    "note": "targetMin is the WCAG 2.2 AA floor (24x24 CSS px) for dense UI; targetMinComfortable is the default for standalone controls. scrollOffset is consumed by html { scroll-padding-block-start } and :focus-visible { scroll-margin-block-start } so a focused element is never fully obscured by a sticky header — layouts with their own sticky header must override it. SC 2.5.7 Dragging Movements is not a token: any block offering a drag interaction must also offer a single-pointer path, enforced by review."
+  },
   "zIndex": {
     "dropdown": 100, "sticky": 200, "overlay": 300, "modal": 400, "toast": 500,
     "note": "Layering scale. Keep UI on these five rungs instead of inventing ad-hoc values."
