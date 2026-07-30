@@ -3,8 +3,8 @@
   "name": "Winton Gee",
   "domain": "wintongee.com",
   "brandKitUrl": "https://brand.wintongee.com",
-  "version": "3.0.0",
-  "lastUpdated": "2026-07-25",
+  "version": "3.1.0",
+  "lastUpdated": "2026-07-29",
   "browserBaseline": "v3 uses light-dark() and color-mix() (Baseline 2024). Consumers on older browsers should pin v2.",
   "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This edition retires the sage-green identity in favor of a cerulean-blue system sourced from a client-provided brand guideline document: a cool, confident palette (cerulean, sky, mint, slate) paired with a rounded geometric display face and a fingerprint/swirl mark.",
   "usage": {
@@ -16,13 +16,45 @@
     "webManifest": "https://brand.wintongee.com/site.webmanifest"
   },
   "stack": {
-    "note": "This is the default starting stack for NEW wintongee.com projects that need a real app (not just a static page) — so the framework/styling/component-library choice isn't re-made from scratch each time. It is independent of the usage.globalCss drop-in above: any project, in any stack, can still link global.css directly with zero build step. Reach for this section when scaffolding a new project from zero; the brand.wintongee.com site itself (this repo) is the reference implementation of it.",
-    "framework": "Vite + React + TypeScript",
-    "styling": "Tailwind CSS v4",
-    "components": "shadcn/ui — Radix UI primitives (accessibility/behavior) + class-variance-authority (variants) + Tailwind (styling), copied into the repo as owned code via `npx shadcn add <component>`. Variant names follow this kit's own vocabulary instead of shadcn's stock defaults: Button uses primary/secondary/ghost (matching global.css's .btn-primary/.btn-secondary/.btn-ghost); Badge uses neutral/success/warning/error/info.",
-    "tokenBridge": "Tailwind's @theme block maps utility names to global.css's existing CSS custom properties (e.g. --color-brand-primary: var(--color-primary)) instead of restating hex values, so global.css stays the single source of truth for color/type/spacing even inside the React app. v3 extends the same brand- prefix bridge to tracking (--tracking-brand-*), fluid display sizes (--text-brand-fluid-*), motion (--transition-duration-brand-*, --ease-brand-*), and z-index (--z-index-brand-*). Dark mode stays attribute-based (data-theme on <html>) via a Tailwind custom dark variant, not shadcn's class-based convention.",
-    "deployment": "Cloudflare Workers static assets (wrangler.jsonc, assets.directory pointed at the Vite build output directory, e.g. ./dist)",
-    "referenceImplementation": "https://github.com/WintonGee/Brand-Manager"
+    "note": "The default stacks for NEW wintongee.com projects, derived from what the project suite actually runs (surveyed 2026-07-29) rather than from any single repo. Pick a base by architecture, then add page-level pieces from the registry. Independent of usage.globalCss: any project, in any stack, can still link global.css with zero build step.",
+    "bases": {
+      "static": {
+        "for": "Marketing pages, brand sites, docs — no server logic.",
+        "framework": "Vite + React + TypeScript",
+        "deployment": "Cloudflare Workers static assets; assets.directory ./dist, not_found_handling 404-page",
+        "verify": "npm run typecheck && npm run check && npm test && npm run build"
+      },
+      "app": {
+        "for": "Anything with data, auth, or an API — dashboards, trackers, tools.",
+        "framework": "Vite + React + TypeScript + Hono, single Worker serving SPA assets and /api/*",
+        "keyPlugin": "@cloudflare/vite-plugin — runs the Vite dev server inside workerd, so bindings behave in dev as in production",
+        "layout": "src/client (UI), src/worker (Hono routes, db, middleware), src/shared (types crossing the boundary)",
+        "data": "D1 with migrations_dir, plus the ai binding and Durable Objects where the project needs them",
+        "deployment": "assets.not_found_handling single-page-application, assets.run_worker_first [\"/api/*\"]",
+        "verify": "npm run types && npm run typecheck && npm run check && npm test && npm run deploy:dry-run"
+      },
+      "next": {
+        "for": "Content-heavy sites wanting Next's routing and image pipeline.",
+        "framework": "Next.js + React + TypeScript",
+        "deployment": "@opennextjs/cloudflare — `opennextjs-cloudflare build && opennextjs-cloudflare deploy`, with open-next.config.ts and wrangler types via cf-typegen",
+        "verify": "npm run typecheck && npm run check && npm test && npm run build"
+      },
+      "worker": {
+        "for": "Headless services — APIs, MCP servers, scheduled jobs. No UI.",
+        "framework": "TypeScript on Workers, Hono where routing is needed",
+        "deployment": "wrangler deploy; triggers.crons for scheduled work",
+        "verify": "npm run types && npm run typecheck && npm run check && npm test && npm run deploy:dry-run"
+      }
+    },
+    "shared": {
+      "styling": "Tailwind CSS v4 via @tailwindcss/vite (no PostCSS config, no tailwind.config.js)",
+      "components": "shadcn/ui — Radix primitives + class-variance-authority + Tailwind, copied in as owned code. Variant names follow this kit's vocabulary, not shadcn's stock defaults: Button uses primary/secondary/ghost (matching global.css's .btn-*); Badge uses neutral/success/warning/error/info.",
+      "tokenBridge": "Tailwind's @theme block maps utility names onto global.css's CSS custom properties (e.g. --color-brand-primary: var(--color-primary)) instead of restating hex values, so global.css stays the single source of truth inside the React app. Dark mode is attribute-based (data-theme on <html>) via a Tailwind custom variant, not shadcn's class convention.",
+      "lint": "Biome — one tool for lint and format across every base",
+      "test": "Vitest. Bases with a Worker use @cloudflare/vitest-pool-workers with self-contained test bindings; every config excludes **/.claude/** so agent worktrees are never discovered.",
+      "gate": "Each base defines `npm run verify` as its single pre-merge and pre-deploy command."
+    },
+    "registry": "https://brand.wintongee.com/r/brand-tokens.json — install tokens and blocks into an existing project with the shadcn CLI."
   },
   "logo": {
     "concept": "A compass-drawn fingerprint/swirl icon built entirely from rounded line segments, used standalone with no wordmark baked into the artwork. Supplied as raster (PNG) artwork only, in five fixed colorways: cerulean (primary, for light surfaces), whisper (near-white, for dark surfaces), plus mint, sky, and slate as accent variants. On the page it is always paired live with the 'Winton Gee' wordmark set in Baloo 2 (HTML text, not baked into the image) rather than a combined lockup file.",

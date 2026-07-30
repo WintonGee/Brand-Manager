@@ -4,6 +4,21 @@ All notable changes to this project, the default brand kit for wintongee.com pro
 
 The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [3.1.0] - 2026-07-29
+
+### Added
+
+- WCAG 2.2 tokens: `--target-min` (24px, SC 2.5.8 floor), `--target-min-comfortable` (44px), and `--scroll-offset` with matching `scroll-padding-block-start` / `scroll-margin-block-start` rules so focused elements are never fully obscured by sticky headers (SC 2.4.11). `.btn` now carries `min-height: var(--target-min-comfortable)`.
+- `tokens.json` — a DTCG-conformant export (Design Tokens Format Module 2025.10) generated from `brand.json`, for Figma variables and Style Dictionary.
+- `/v3/global.css` — a major-versioned path so deployed consumers can pin and never be restyled by a future major.
+- A self-hosted shadcn registry: `registry.json` plus `r/brand-tokens.json`, installable with `npx shadcn add https://brand.wintongee.com/r/brand-tokens.json`.
+- A real quality gate for this repo: Biome, Vitest, and `npm run verify`, plus a parity test asserting `brand.json` and `global.css` never drift.
+
+### Changed
+
+- `stack` now describes four bases (static / app / next / worker) surveyed from the actual project suite, each with its own `verify` command, instead of a single stack claim. The previous `referenceImplementation` pointer to this repo was removed: Brand-Manager runs the oldest stack in the suite (React 18 / Vite 5 / TS 5.6), so it was the wrong thing to copy.
+- No token value changed. Every existing color scale, semantic hex, font stack, type scale, spacing, radius, and shadow resolves byte-identical to 3.0.0.
+
 ## [3.0.0] - 2026-07-25
 
 ### Added
