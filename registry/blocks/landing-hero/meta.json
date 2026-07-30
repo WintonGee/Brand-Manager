@@ -1,0 +1,9 @@
+{
+  "type": "registry:block",
+  "title": "Landing hero",
+  "description": "Above-the-fold hero enforcing the converting hierarchy: benefit headline, specific subheadline, exactly one primary call to action. Accepts at most one secondary action by design.",
+  "files": [
+    { "path": "LandingHero.tsx", "target": "components/brand/LandingHero.tsx" }
+  ],
+  "docs": "Renders the page's only h1. Keep subheadline under ~30 words. The API has no way to pass two primary actions: competing CTAs measurably reduce conversion, so the constraint is in the type, not in a comment."
+}

@@ -112,3 +112,53 @@ describe("shadcn registry", () => {
     expect(items.get("brand-tokens")?.dependencies ?? []).toEqual([]);
   });
 });
+
+describe("block accessibility invariants", () => {
+  const source = (name: string, target: string): string => {
+    const item = items.get(name) as { files?: { target: string; content: string }[] };
+    const file = item.files?.find((f) => f.target.endsWith(target));
+    if (!file) throw new Error(`${name} has no file ending ${target}`);
+    return file.content;
+  };
+
+  it("dashboard-shell overrides --scroll-offset so focus is never hidden (SC 2.4.11)", () => {
+    const body = source("dashboard-shell", "DashboardShell.tsx");
+    expect(body).toContain("--scroll-offset");
+    expect(body).toContain("sticky");
+  });
+
+  it("dashboard-shell uses a real button for the nav toggle, with aria wiring", () => {
+    const body = source("dashboard-shell", "DashboardShell.tsx");
+    expect(body).toContain('type="button"');
+    expect(body).toContain("aria-expanded");
+    expect(body).toContain("aria-controls");
+    expect(body).toMatch(/aria-label="Sections"/);
+  });
+
+  it("data-table keeps hit areas at the SC 2.5.8 floor in every density", () => {
+    const body = source("data-table", "DataTable.tsx");
+    expect(body).toContain("min-h-(--target-min)");
+    // Sorting must be a button, so it is keyboard reachable and needs no drag.
+    expect(body).toContain('type="button"');
+    expect(body).toContain("aria-sort");
+    expect(body).toContain("<caption");
+    expect(body).toContain('scope="col"');
+  });
+
+  it("data-table scrolls inside its own container, never the page body", () => {
+    expect(source("data-table", "DataTable.tsx")).toContain("overflow-x-auto");
+  });
+
+  it("landing-hero renders exactly one h1 and one primary action", () => {
+    const body = source("landing-hero", "LandingHero.tsx");
+    expect(body.match(/<h1/g) ?? []).toHaveLength(1);
+    expect(body.match(/btn-primary/g) ?? []).toHaveLength(1);
+    expect(body).toContain("min-h-(--target-min-comfortable)");
+  });
+
+  it("stat-row refuses more than nine metrics", () => {
+    const body = source("stat-row", "StatRow.tsx");
+    expect(body).toContain("MAX_STATS = 9");
+    expect(body).toMatch(/throw new Error/);
+  });
+});
