@@ -7,11 +7,11 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
       ref={ref}
       className={cn(
         "bg-brand-surface border border-brand-border rounded-[var(--radius-lg)] p-6 shadow-[var(--shadow-sm)]",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  ),
 );
 Card.displayName = "Card";
 

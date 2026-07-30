@@ -68,9 +68,27 @@ export interface SemanticAlert {
 
 export const SEMANTIC_ALERTS: SemanticAlert[] = [
   { key: "success", label: "Success", message: "Entry saved.", hex: "#008849", bgHex: "#DDF5E3" },
-  { key: "warning", label: "Warning", message: "Check the date before saving.", hex: "#A15700", bgHex: "#F5EDE4" },
-  { key: "error", label: "Error", message: "The entry could not be saved.", hex: "#C74D38", bgHex: "#F9EBE8" },
-  { key: "info", label: "Info", message: "Exports run nightly at 2am.", hex: "#0079B2", bgHex: "#DEF1FF" },
+  {
+    key: "warning",
+    label: "Warning",
+    message: "Check the date before saving.",
+    hex: "#A15700",
+    bgHex: "#F5EDE4",
+  },
+  {
+    key: "error",
+    label: "Error",
+    message: "The entry could not be saved.",
+    hex: "#C74D38",
+    bgHex: "#F9EBE8",
+  },
+  {
+    key: "info",
+    label: "Info",
+    message: "Exports run nightly at 2am.",
+    hex: "#0079B2",
+    bgHex: "#DEF1FF",
+  },
 ];
 
 export interface FunctionalColor {
@@ -83,5 +101,10 @@ export interface FunctionalColor {
 export const FUNCTIONAL_COLORS: FunctionalColor[] = [
   { token: "--color-scrim", name: "Scrim", value: "slate-950 at 40%, black at 60% in dark" },
   { token: "--color-selection-bg", name: "Selection", value: "cerulean-500 at 30%, 40% in dark" },
-  { token: "--focus-ring-color", name: "Focus ring", value: "2px solid primary, 2px offset", ring: true },
+  {
+    token: "--focus-ring-color",
+    name: "Focus ring",
+    value: "2px solid primary, 2px offset",
+    ring: true,
+  },
 ];

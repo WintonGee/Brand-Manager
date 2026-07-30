@@ -17,12 +17,12 @@ function resolve(mode: ThemeMode, prefersDark: boolean): ResolvedTheme {
 
 export function useTheme() {
   const [mode, setMode] = useState<ThemeMode>(() =>
-    typeof document === "undefined" ? "auto" : readMode()
+    typeof document === "undefined" ? "auto" : readMode(),
   );
   const [prefersDark, setPrefersDark] = useState(() =>
     typeof window === "undefined"
       ? false
-      : window.matchMedia("(prefers-color-scheme: dark)").matches
+      : window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
   useEffect(() => {

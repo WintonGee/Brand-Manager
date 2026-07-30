@@ -3,3 +3,9 @@ node_modules/
 dist/
 .DS_Store
 *.tsbuildinfo
+
+# tool caches
+.vitest/
+
+# generated: major-versioned copy of global.css (scripts/build-versioned-css.mjs)
+public/v*/

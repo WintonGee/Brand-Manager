@@ -8,9 +8,9 @@ export function MotionSection() {
       <div className="section-head">
         <h2>Motion</h2>
         <p>
-          Three durations and three easings, consumed by every primitive.
-          Hover a demo to feel its token pair. Under prefers-reduced-motion
-          all transitions collapse to near-instant via the global reset.
+          Three durations and three easings, consumed by every primitive. Hover a demo to feel its
+          token pair. Under prefers-reduced-motion all transitions collapse to near-instant via the
+          global reset.
         </p>
       </div>
 

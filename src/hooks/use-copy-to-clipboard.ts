@@ -15,7 +15,7 @@ export function useCopyToClipboard(resetDelayMs = 900) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(() => setCopied(false), resetDelayMs);
     },
-    [resetDelayMs]
+    [resetDelayMs],
   );
 
   return { copied, copy };
