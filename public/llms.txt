@@ -2,7 +2,7 @@
 
 > Design system and brand voice for Winton Gee's personal software projects: an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This page is the source of truth for color, type, spacing, and voice. Read it before styling or writing copy for any of his projects.
 
-Version 3.1.0 (2026-07-29). Requires Baseline 2024 browsers (`light-dark()`, `color-mix()`); consumers on older browsers should pin v2.
+Version 3.2.0 (2026-07-29). Requires Baseline 2024 browsers (`light-dark()`, `color-mix()`); consumers on older browsers should pin v2.
 
 Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OKLCH scale, paired with a sky-blue secondary, a mint success color, and a cool slate neutral. Display type is Baloo 2 (logo, headings); body/UI text is Inter; JetBrains Mono handles code and data. Voice is grounded, precise, plain, and quietly warm — no hype, no exclamation points, no em dashes.
 
@@ -43,8 +43,14 @@ All four share Tailwind v4, shadcn/ui with this kit's variant names, Biome, Vite
 The kit is also a shadcn registry, so components and tokens install with the shadcn CLI and land as owned code in the repo:
 
 ```
-npx shadcn add https://brand.wintongee.com/r/brand-tokens.json
+npx shadcn add https://brand.wintongee.com/r/brand-tokens.json     # design tokens (the base)
+npx shadcn add https://brand.wintongee.com/r/landing-hero.json     # above-the-fold hero
+npx shadcn add https://brand.wintongee.com/r/stat-row.json         # KPI row, capped at 9 metrics
+npx shadcn add https://brand.wintongee.com/r/dashboard-shell.json  # sidebar + sticky topbar
+npx shadcn add https://brand.wintongee.com/r/data-table.json       # sortable table with density
 ```
+
+Every item is listed at [r/index.json](https://brand.wintongee.com/r/index.json). Blocks depend on `brand-tokens`, so installing one installs the tokens it needs. Each block encodes an accessibility rule rather than documenting it: `landing-hero` has no way to express two primary CTAs, `stat-row` refuses more than nine metrics, `dashboard-shell` sets `--scroll-offset` to its topbar height so focus is never hidden beneath it (WCAG 2.2 SC 2.4.11), and `data-table`'s compact density cuts padding but never the 24px hit-area floor (SC 2.5.8).
 
 `brand-tokens` is the base item — it writes the cerulean/sky/mint/slate CSS variables, the font stacks, the default radius, and the WCAG 2.2 hit-area tokens into the project's stylesheet. Every other wintongee registry item depends on it. This is the additive path for a project that already exists; for a new project, scaffold from a starter template instead.
 

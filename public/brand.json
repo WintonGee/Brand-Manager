@@ -3,7 +3,7 @@
   "name": "Winton Gee",
   "domain": "wintongee.com",
   "brandKitUrl": "https://brand.wintongee.com",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "lastUpdated": "2026-07-29",
   "browserBaseline": "v3 uses light-dark() and color-mix() (Baseline 2024). Consumers on older browsers should pin v2.",
   "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This edition retires the sage-green identity in favor of a cerulean-blue system sourced from a client-provided brand guideline document: a cool, confident palette (cerulean, sky, mint, slate) paired with a rounded geometric display face and a fingerprint/swirl mark.",
@@ -54,7 +54,7 @@
       "test": "Vitest. Bases with a Worker use @cloudflare/vitest-pool-workers with self-contained test bindings; every config excludes **/.claude/** so agent worktrees are never discovered.",
       "gate": "Each base defines `npm run verify` as its single pre-merge and pre-deploy command."
     },
-    "registry": "https://brand.wintongee.com/r/brand-tokens.json — install tokens and blocks into an existing project with the shadcn CLI."
+    "registry": "https://brand.wintongee.com/r/index.json — the installable registry. brand-tokens carries the design tokens; landing-hero, stat-row, dashboard-shell, and data-table are page-level blocks. Install any of them with `npx shadcn add https://brand.wintongee.com/r/<name>.json`."
   },
   "logo": {
     "concept": "A compass-drawn fingerprint/swirl icon built entirely from rounded line segments, used standalone with no wordmark baked into the artwork. Supplied as raster (PNG) artwork only, in five fixed colorways: cerulean (primary, for light surfaces), whisper (near-white, for dark surfaces), plus mint, sky, and slate as accent variants. On the page it is always paired live with the 'Winton Gee' wordmark set in Baloo 2 (HTML text, not baked into the image) rather than a combined lockup file.",
@@ -68,7 +68,10 @@
       "note": "No vector (SVG) source was supplied for this mark, only raster PNGs at 512px. There is no combined mark+wordmark lockup file; compose the mark image alongside text set in Baloo 2 instead."
     },
     "clearspace": "Equal to the mark's height, on all sides, minimum.",
-    "minSize": { "mark": "40px", "note": "The mark's linework is fine and detailed; below ~40px it degrades into an illegible blur, higher than a typical monogram's minimum." },
+    "minSize": {
+      "mark": "40px",
+      "note": "The mark's linework is fine and detailed; below ~40px it degrades into an illegible blur, higher than a typical monogram's minimum."
+    },
     "usageDos": [
       "Use the cerulean mark on white or light (whisper-gray) backgrounds.",
       "Use the whisper (near-white) mark on cerulean, slate, or photographic dark backgrounds.",
@@ -88,36 +91,68 @@
       "name": "cerulean",
       "role": "Primary brand color. Buttons, links, the logo mark, and key brand visuals. Use cerulean-600 (the exact brand anchor) for solid buttons/links, cerulean-700 for accessible body text on white (7.2:1 contrast).",
       "scale": {
-        "50": "#F0FAFF", "100": "#DCF2FE", "200": "#BCE2F8", "300": "#94CDEC",
-        "400": "#67B3DA", "500": "#3C98C4", "600": "#007BA7", "700": "#005E81",
-        "800": "#00425C", "900": "#002A3C", "950": "#00121D"
+        "50": "#F0FAFF",
+        "100": "#DCF2FE",
+        "200": "#BCE2F8",
+        "300": "#94CDEC",
+        "400": "#67B3DA",
+        "500": "#3C98C4",
+        "600": "#007BA7",
+        "700": "#005E81",
+        "800": "#00425C",
+        "900": "#002A3C",
+        "950": "#00121D"
       }
     },
     "secondary": {
       "name": "sky",
       "role": "Secondary/accent color. Hover states, secondary buttons, info messages. sky-400 (#5FACDF) is the exact brand anchor; sky-600 is the accessible solid-fill/accent step used in UI.",
       "scale": {
-        "50": "#F1F9FF", "100": "#DEF1FF", "200": "#BAE2FE", "300": "#92CCF4",
-        "400": "#5FACDF", "500": "#3896D0", "600": "#0079B2", "700": "#005C89",
-        "800": "#004162", "900": "#002940", "950": "#001220"
+        "50": "#F1F9FF",
+        "100": "#DEF1FF",
+        "200": "#BAE2FE",
+        "300": "#92CCF4",
+        "400": "#5FACDF",
+        "500": "#3896D0",
+        "600": "#0079B2",
+        "700": "#005C89",
+        "800": "#004162",
+        "900": "#002940",
+        "950": "#001220"
       }
     },
     "neutral": {
       "name": "slate",
       "role": "Cool-tinted neutral for text, borders, and surfaces — not a warm gray. slate-800 (#2F4154) is the exact brand anchor for headings/body text/icons.",
       "scale": {
-        "50": "#F3F9FF", "100": "#E3EFFD", "200": "#CCDEF1", "300": "#B2C7DD",
-        "400": "#93ABC5", "500": "#7890AA", "600": "#5A7490", "700": "#43586F",
-        "800": "#2F4154", "900": "#1A2734", "950": "#08111A"
+        "50": "#F3F9FF",
+        "100": "#E3EFFD",
+        "200": "#CCDEF1",
+        "300": "#B2C7DD",
+        "400": "#93ABC5",
+        "500": "#7890AA",
+        "600": "#5A7490",
+        "700": "#43586F",
+        "800": "#2F4154",
+        "900": "#1A2734",
+        "950": "#08111A"
       }
     },
     "success": {
       "name": "mint",
       "role": "Status messages, icons, tags, illustrations. mint-400 (#6BC289) is the exact brand anchor; mint-600 is the accessible solid-fill step.",
       "scale": {
-        "50": "#EFFCF3", "100": "#DDF5E3", "200": "#BCE9C9", "300": "#95D6A9",
-        "400": "#6BC289", "500": "#3BA566", "600": "#008849", "700": "#006837",
-        "800": "#004925", "900": "#002F15", "950": "#001507"
+        "50": "#EFFCF3",
+        "100": "#DDF5E3",
+        "200": "#BCE9C9",
+        "300": "#95D6A9",
+        "400": "#6BC289",
+        "500": "#3BA566",
+        "600": "#008849",
+        "700": "#006837",
+        "800": "#004925",
+        "900": "#002F15",
+        "950": "#001507"
       }
     },
     "backgroundBase": {
@@ -127,74 +162,198 @@
     },
     "semantic": {
       "note": "100 = tint background, 600 = solid fill (pairs with white text in both themes), 700 = text-on-tint. Success reuses mint and info reuses sky per the source guideline's own usage table. The source document defines no warning/error colors, so those are kept as brand-agnostic amber/red carried over from the prior kit — already WCAG-validated and orthogonal to brand hue.",
-      "success": { "light": { "100": "#DDF5E3", "700": "#006837" }, "dark": { "100": "#001507", "700": "#BCE9C9" }, "600": "#008849" },
-      "warning": { "light": { "100": "#F5EDE4", "700": "#8D4B00" }, "dark": { "100": "#3E0C00", "700": "#E7BB8C" }, "600": "#A15700" },
-      "error":   { "light": { "100": "#F9EBE8", "700": "#A03321" }, "dark": { "100": "#490000", "700": "#F8AFA1" }, "600": "#C74D38" },
-      "info":    { "light": { "100": "#DEF1FF", "700": "#005C89" }, "dark": { "100": "#001220", "700": "#BAE2FE" }, "600": "#0079B2" }
+      "success": {
+        "light": {
+          "100": "#DDF5E3",
+          "700": "#006837"
+        },
+        "dark": {
+          "100": "#001507",
+          "700": "#BCE9C9"
+        },
+        "600": "#008849"
+      },
+      "warning": {
+        "light": {
+          "100": "#F5EDE4",
+          "700": "#8D4B00"
+        },
+        "dark": {
+          "100": "#3E0C00",
+          "700": "#E7BB8C"
+        },
+        "600": "#A15700"
+      },
+      "error": {
+        "light": {
+          "100": "#F9EBE8",
+          "700": "#A03321"
+        },
+        "dark": {
+          "100": "#490000",
+          "700": "#F8AFA1"
+        },
+        "600": "#C74D38"
+      },
+      "info": {
+        "light": {
+          "100": "#DEF1FF",
+          "700": "#005C89"
+        },
+        "dark": {
+          "100": "#001220",
+          "700": "#BAE2FE"
+        },
+        "600": "#0079B2"
+      }
     },
     "accessibility": "All 600 steps meet WCAG AA (4.5:1) for white text at minimum (cerulean-600 4.78:1, sky-600 4.80:1, mint-600 4.55:1). All 700 steps meet or nearly meet AAA (7:1) on white (cerulean-700 7.20:1, sky-700 7.26:1, mint-700 6.92:1, slate-700 7.33:1). slate-900 on white is 15.18:1.",
     "themeAliases": {
       "note": "Each alias is defined once in global.css via light-dark(); data-theme pins color-scheme instead of re-declaring tokens.",
       "light": {
-        "bg": "#F5F5F5", "surface": "#FFFFFF", "text": "slate-900",
-        "textMuted": "slate-700", "border": "slate-200", "borderStrong": "slate-300",
-        "primary": "cerulean-600", "primaryHover": "cerulean-700", "primaryText": "#FFFFFF",
-        "accent": "sky-600", "accentHover": "sky-700",
-        "scrim": "slate-950 at 40% (color-mix)", "selectionBg": "cerulean-500 at 30% (color-mix)"
+        "bg": "#F5F5F5",
+        "surface": "#FFFFFF",
+        "text": "slate-900",
+        "textMuted": "slate-700",
+        "border": "slate-200",
+        "borderStrong": "slate-300",
+        "primary": "cerulean-600",
+        "primaryHover": "cerulean-700",
+        "primaryText": "#FFFFFF",
+        "accent": "sky-600",
+        "accentHover": "sky-700",
+        "scrim": "slate-950 at 40% (color-mix)",
+        "selectionBg": "cerulean-500 at 30% (color-mix)"
       },
       "dark": {
-        "bg": "slate-950", "surface": "slate-900", "text": "#F5F5F5",
-        "textMuted": "slate-400", "border": "slate-800", "borderStrong": "slate-700",
-        "primary": "cerulean-500", "primaryHover": "cerulean-400", "primaryText": "slate-950",
-        "accent": "sky-400", "accentHover": "sky-300",
-        "scrim": "black at 60% (color-mix)", "selectionBg": "cerulean-500 at 40% (color-mix)"
+        "bg": "slate-950",
+        "surface": "slate-900",
+        "text": "#F5F5F5",
+        "textMuted": "slate-400",
+        "border": "slate-800",
+        "borderStrong": "slate-700",
+        "primary": "cerulean-500",
+        "primaryHover": "cerulean-400",
+        "primaryText": "slate-950",
+        "accent": "sky-400",
+        "accentHover": "sky-300",
+        "scrim": "black at 60% (color-mix)",
+        "selectionBg": "cerulean-500 at 40% (color-mix)"
       }
     }
   },
   "typography": {
     "hierarchy": {
       "note": "The hierarchy the source guideline specifies, mapped onto the substituted open-license fonts (see fonts.primary.role / fonts.secondary.role for why Neue Kabel and Acumin Variable Concept were substituted).",
-      "logo": { "font": "primary", "weight": "extrabold (800)" },
-      "h1": { "font": "primary", "weight": "bold (700)", "usage": "Page titles" },
-      "h2": { "font": "primary", "weight": "medium (500)", "usage": "Section headings" },
-      "h3": { "font": "primary", "weight": "regular (400)", "usage": "Subheadings" },
-      "subheadings": { "font": "secondary", "weight": "semibold (600)", "usage": "Emphasize within long articles" },
-      "body": { "font": "secondary", "weight": "regular (400)", "usage": "Emphasize within long articles" },
-      "captions": { "font": "secondary", "weight": "light (300)", "usage": "Slightly narrow and light for tight layouts" },
-      "uiLabels": { "font": "secondary", "weight": "medium (500)", "usage": "Buttons" }
+      "logo": {
+        "font": "primary",
+        "weight": "extrabold (800)"
+      },
+      "h1": {
+        "font": "primary",
+        "weight": "bold (700)",
+        "usage": "Page titles"
+      },
+      "h2": {
+        "font": "primary",
+        "weight": "medium (500)",
+        "usage": "Section headings"
+      },
+      "h3": {
+        "font": "primary",
+        "weight": "regular (400)",
+        "usage": "Subheadings"
+      },
+      "subheadings": {
+        "font": "secondary",
+        "weight": "semibold (600)",
+        "usage": "Emphasize within long articles"
+      },
+      "body": {
+        "font": "secondary",
+        "weight": "regular (400)",
+        "usage": "Emphasize within long articles"
+      },
+      "captions": {
+        "font": "secondary",
+        "weight": "light (300)",
+        "usage": "Slightly narrow and light for tight layouts"
+      },
+      "uiLabels": {
+        "font": "secondary",
+        "weight": "medium (500)",
+        "usage": "Buttons"
+      }
     },
     "fonts": {
       "primary": {
         "family": "Baloo 2",
         "role": "Display type — logo wordmark, H1/H2/H3. Substituted for the source guideline's Neue Kabel: that face is Adobe Fonts/Typekit-licensed to the kit's own account and isn't portable to another project. Baloo 2 is the closest open-license match — a rounded geometric sans with a true extra-bold (800) weight for logo-strength text.",
-        "weights": [400, 500, 600, 700, 800],
+        "weights": [
+          400,
+          500,
+          600,
+          700,
+          800
+        ],
         "source": "https://fonts.google.com/specimen/Baloo+2",
         "stack": "\"Baloo 2\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
       },
       "secondary": {
         "family": "Inter",
         "role": "Body/UI text — subheadings, paragraphs, captions, UI labels. Substituted for Acumin Variable Concept (also Adobe-licensed and not portable). Inter is an open variable grotesque covering the same light-to-semibold range as Acumin.",
-        "weights": [300, 400, 500, 600],
+        "weights": [
+          300,
+          400,
+          500,
+          600
+        ],
         "source": "https://fonts.google.com/specimen/Inter",
         "stack": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
       },
       "mono": {
         "family": "JetBrains Mono",
         "role": "Code, data values, hex codes, numeric tokens. Carried over from the prior kit — the source guideline doesn't specify a monospace face.",
-        "weights": [400, 500, 600],
+        "weights": [
+          400,
+          500,
+          600
+        ],
         "source": "https://fonts.google.com/specimen/JetBrains+Mono",
         "stack": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
       }
     },
     "scale": {
-      "xs": "0.8125rem", "sm": "0.875rem", "base": "1rem", "lg": "1.25rem",
-      "xl": "1.5rem", "2xl": "2rem", "3xl": "2.5rem", "4xl": "3rem", "5xl": "4rem"
+      "xs": "0.8125rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.25rem",
+      "xl": "1.5rem",
+      "2xl": "2rem",
+      "3xl": "2.5rem",
+      "4xl": "3rem",
+      "5xl": "4rem"
     },
-    "lineHeight": { "tight": 1.15, "normal": 1.5, "relaxed": 1.7 },
-    "weight": { "light": 300, "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "extrabold": 800 }
+    "lineHeight": {
+      "tight": 1.15,
+      "normal": 1.5,
+      "relaxed": 1.7
+    },
+    "weight": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    }
   },
   "tracking": {
-    "tight": "-0.02em", "snug": "-0.01em", "normal": "0", "wide": "0.02em", "caps": "0.08em",
+    "tight": "-0.02em",
+    "snug": "-0.01em",
+    "normal": "0",
+    "wide": "0.02em",
+    "caps": "0.08em",
     "note": "Letter-spacing scale. tight suits display headings, caps pairs with uppercase text for labels and eyebrows."
   },
   "fluidType": {
@@ -207,13 +366,26 @@
   "spacing": {
     "baseGrid": "4px",
     "scale": {
-      "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem", "5": "1.25rem",
-      "6": "1.5rem", "8": "2rem", "10": "2.5rem", "12": "3rem", "16": "4rem",
-      "20": "5rem", "24": "6rem"
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.25rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "10": "2.5rem",
+      "12": "3rem",
+      "16": "4rem",
+      "20": "5rem",
+      "24": "6rem"
     }
   },
   "radius": {
-    "sm": "6px", "md": "10px", "lg": "16px", "xl": "24px", "full": "9999px",
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "xl": "24px",
+    "full": "9999px",
     "default": "md"
   },
   "shadow": {
@@ -228,12 +400,22 @@
     "note": "Cool-tinted (slate-900 base), not pure black, to match the cerulean/slate palette. Dark variants use black at higher alpha; in global.css each shadow is one token whose layer colors swap via light-dark()."
   },
   "motion": {
-    "duration": { "fast": "120ms", "base": "200ms", "slow": "320ms" },
-    "easing": { "standard": "cubic-bezier(0.2, 0, 0, 1)", "out": "cubic-bezier(0.16, 1, 0.3, 1)", "inOut": "cubic-bezier(0.65, 0, 0.35, 1)" },
+    "duration": {
+      "fast": "120ms",
+      "base": "200ms",
+      "slow": "320ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "inOut": "cubic-bezier(0.65, 0, 0.35, 1)"
+    },
     "reducedMotion": "A global prefers-reduced-motion rule collapses every animation and transition to 0.01ms, so the motion tokens are safe to use without extra guards."
   },
   "focusRing": {
-    "width": "2px", "offset": "2px", "color": "var(--color-primary)",
+    "width": "2px",
+    "offset": "2px",
+    "color": "var(--color-primary)",
     "note": "Consumed by the shared :focus-visible rule. The color follows the theme's primary, so the ring is cerulean-600 in light and cerulean-500 in dark."
   },
   "a11y": {
@@ -248,16 +430,32 @@
     "note": "targetMin is the WCAG 2.2 AA floor (24x24 CSS px) for dense UI; targetMinComfortable is the default for standalone controls. scrollOffset is consumed by html { scroll-padding-block-start } and :focus-visible { scroll-margin-block-start } so a focused element is never fully obscured by a sticky header — layouts with their own sticky header must override it. SC 2.5.7 Dragging Movements is not a token: any block offering a drag interaction must also offer a single-pointer path, enforced by review."
   },
   "zIndex": {
-    "dropdown": 100, "sticky": 200, "overlay": 300, "modal": 400, "toast": 500,
+    "dropdown": 100,
+    "sticky": 200,
+    "overlay": 300,
+    "modal": 400,
+    "toast": 500,
     "note": "Layering scale. Keep UI on these five rungs instead of inventing ad-hoc values."
   },
   "voice": {
     "essence": "Calm, precise software for daily life, built with engineering rigor and the cool confidence of cerulean and slate.",
     "traits": [
-      { "name": "Grounded", "description": "The voice stays steady and calm, matching the cerulean palette rather than chasing attention." },
-      { "name": "Precise", "description": "Words state exactly what the software does, with the same rigor as the code behind it." },
-      { "name": "Plain", "description": "Short sentences and common words let any reader, human or LLM agent, apply the voice without interpretation." },
-      { "name": "Quietly warm", "description": "The tone is friendly in a restrained way, like a well-made tool handed over without a sales pitch." }
+      {
+        "name": "Grounded",
+        "description": "The voice stays steady and calm, matching the cerulean palette rather than chasing attention."
+      },
+      {
+        "name": "Precise",
+        "description": "Words state exactly what the software does, with the same rigor as the code behind it."
+      },
+      {
+        "name": "Plain",
+        "description": "Short sentences and common words let any reader, human or LLM agent, apply the voice without interpretation."
+      },
+      {
+        "name": "Quietly warm",
+        "description": "The tone is friendly in a restrained way, like a well-made tool handed over without a sales pitch."
+      }
     ],
     "voiceDos": [
       "Say what happened and what to do next.",
@@ -275,7 +473,11 @@
       "emptyState": "No entries yet. Add your first entry to start tracking.",
       "successToast": "Entry saved.",
       "errorMessage": "The entry could not be saved. Nothing was lost. Try again.",
-      "buttonLabelExamples": ["Add entry", "Save invoice", "Export CSV"]
+      "buttonLabelExamples": [
+        "Add entry",
+        "Save invoice",
+        "Export CSV"
+      ]
     },
     "taglines": [
       "Small tools, built with care.",
