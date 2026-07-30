@@ -2,13 +2,14 @@
 
 > Design system and brand voice for Winton Gee's personal software projects: an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. This page is the source of truth for color, type, spacing, and voice. Read it before styling or writing copy for any of his projects.
 
-Version 3.0.0 (2026-07-25). Requires Baseline 2024 browsers (`light-dark()`, `color-mix()`); consumers on older browsers should pin v2.
+Version 3.1.0 (2026-07-29). Requires Baseline 2024 browsers (`light-dark()`, `color-mix()`); consumers on older browsers should pin v2.
 
 Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OKLCH scale, paired with a sky-blue secondary, a mint success color, and a cool slate neutral. Display type is Baloo 2 (logo, headings); body/UI text is Inter; JetBrains Mono handles code and data. Voice is grounded, precise, plain, and quietly warm — no hype, no exclamation points, no em dashes.
 
 ## Files
 
 - [brand.json](https://brand.wintongee.com/brand.json): Full machine-readable spec — logo assets and usage rules, every color scale (cerulean/sky/mint/slate, 50–950), semantic colors, type scale, spacing scale, radius, shadows, the complete voice/tone rules with sample copy, and (in `stack`) the default framework/styling/component choices for new projects. Fetch this for structured data.
+- [tokens.json](https://brand.wintongee.com/tokens.json): The same tokens in W3C Design Tokens Community Group format (Format Module 2025.10) — colors, dimensions, durations, easings, font families and weights, with semantic colors aliased to primitives. Generated from brand.json, never hand-edited. Use this for Figma variables, Style Dictionary, or any DTCG-aware tool; use brand.json for reading and reasoning.
 - [global.css](https://brand.wintongee.com/global.css): Drop-in CSS custom properties + minimal reset + primitives (`.btn`, `.card`, `.badge`, `.input`, `.alert`, `.kbd`). Link it directly in a new project, any stack, framework or none — no build step. Two URLs: `https://brand.wintongee.com/global.css` always serves the newest major, and `https://brand.wintongee.com/v3/global.css` is pinned to v3 and will never change shape. Pin the versioned URL in anything you deploy and won't revisit. v3 adds token groups for tracking, fluid display type (`--text-fluid-*`), motion (`--duration-*`, `--ease-*`), z-index (`--z-*`), focus ring (`--focus-ring-*`), and functional colors (`--color-scrim`, `--color-selection-bg`). Load fonts with the variable-Inter URL: `https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap`.
 - [logo-mark.png](https://brand.wintongee.com/logo-mark.png) / [logo-mark-dark.png](https://brand.wintongee.com/logo-mark-dark.png): The brand mark — a fingerprint/swirl icon with no wordmark baked in, in cerulean (light backgrounds) and whisper (dark backgrounds). Accent colorways also available: `logo-mark-mint.png`, `logo-mark-skyblue.png`, `logo-mark-slate.png`. Raster only — no vector source exists for this mark. Pair it live with the "Winton Gee" wordmark set in Baloo 2 rather than a combined lockup file.
 - [Brand kit site](https://brand.wintongee.com/): Human-readable showcase of the same system.
@@ -28,7 +29,24 @@ Primary color is cerulean blue (`#007BA7`), formalized into a full accessible OK
 
 ## Scaffolding a new project (not just restyling one)
 
-If you're building a new app from scratch rather than styling an existing one, default to the stack in `brand.json`'s `stack` field: Vite + React + TypeScript, Tailwind CSS v4, shadcn/ui (Radix + class-variance-authority) with this kit's own Button/Badge variant names, deployed as Cloudflare Workers static assets. [This repo](https://github.com/WintonGee/Brand-Manager) is the reference implementation — its Tailwind `@theme` block and shadcn component setup show exactly how to wire the token bridge. This only applies when scaffolding a real app; `global.css` alone (no build step) still works for anything else.
+Building something new rather than restyling something that exists? Pick a base by architecture from `brand.json`'s `stack.bases`, not by page type:
+
+- **static** — Vite + React SPA on Workers assets. Marketing pages, brand sites, docs.
+- **app** — Vite + React + Hono in one Worker, `@cloudflare/vite-plugin`, D1. Anything with data, auth, or an API.
+- **next** — Next.js via `@opennextjs/cloudflare`. Content-heavy sites.
+- **worker** — TypeScript on Workers, no UI. APIs, MCP servers, cron jobs.
+
+All four share Tailwind v4, shadcn/ui with this kit's variant names, Biome, Vitest, and a single `npm run verify` gate. Page-level pieces (heroes, pricing tables, dashboard shells) install from the registry on top of any base — see the section above. Design rules that apply regardless of base: hit areas at least 24×24px (WCAG 2.2 SC 2.5.8), focused elements never fully hidden under sticky headers (SC 2.4.11), any drag interaction also reachable without dragging (SC 2.5.7).
+
+## Installing brand pieces into an existing project
+
+The kit is also a shadcn registry, so components and tokens install with the shadcn CLI and land as owned code in the repo:
+
+```
+npx shadcn add https://brand.wintongee.com/r/brand-tokens.json
+```
+
+`brand-tokens` is the base item — it writes the cerulean/sky/mint/slate CSS variables, the font stacks, the default radius, and the WCAG 2.2 hit-area tokens into the project's stylesheet. Every other wintongee registry item depends on it. This is the additive path for a project that already exists; for a new project, scaffold from a starter template instead.
 
 ## Optional
 

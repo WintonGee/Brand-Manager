@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-tokens",
+  "type": "registry:theme",
+  "title": "Winton Gee brand tokens",
+  "description": "Cerulean/sky/mint/slate design tokens, type scale, motion, and WCAG 2.2 hit-area tokens. Pair with https://brand.wintongee.com/v3/global.css for the full primitive set.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "Inter, system-ui, -apple-system, sans-serif",
+      "font-display": "\"Baloo 2\", system-ui, sans-serif",
+      "font-mono": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
+      "radius": "10px",
+      "target-min": "24px",
+      "target-min-comfortable": "44px"
+    },
+    "light": {
+      "brand-bg": "#f5f5f5",
+      "brand-surface": "#ffffff",
+      "brand-text": "#1a2734",
+      "brand-text-muted": "#43586f",
+      "brand-border": "#ccdef1",
+      "brand-primary": "#007ba7",
+      "brand-primary-hover": "#005e81",
+      "brand-primary-text": "#ffffff",
+      "brand-accent": "#0079b2"
+    },
+    "dark": {
+      "brand-bg": "#08111a",
+      "brand-surface": "#1a2734",
+      "brand-text": "#f5f5f5",
+      "brand-text-muted": "#93abc5",
+      "brand-border": "#2f4154",
+      "brand-primary": "#3c98c4",
+      "brand-primary-hover": "#67b3da",
+      "brand-primary-text": "#08111a",
+      "brand-accent": "#5facdf"
+    }
+  },
+  "docs": "Full primitive set and reset: link https://brand.wintongee.com/v3/global.css. Token reference: https://brand.wintongee.com/brand.json. DTCG export: https://brand.wintongee.com/tokens.json"
+}

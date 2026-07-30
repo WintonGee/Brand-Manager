@@ -39,3 +39,19 @@ describe("brand.json / global.css parity", () => {
     expect(css).toContain(`Version ${brand.version}`);
   });
 });
+
+describe("stack claims", () => {
+  it("names all four bases", () => {
+    expect(Object.keys(brand.stack.bases).sort()).toEqual(["app", "next", "static", "worker"]);
+  });
+
+  it("gives every base a verify command", () => {
+    for (const [name, base] of Object.entries<{ verify?: string }>(brand.stack.bases)) {
+      expect(base.verify, `${name} has no verify command`).toBeTruthy();
+    }
+  });
+
+  it("does not claim this repo as the reference implementation", () => {
+    expect(JSON.stringify(brand.stack)).not.toContain("Brand-Manager");
+  });
+});
