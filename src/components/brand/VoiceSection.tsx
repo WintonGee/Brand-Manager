@@ -4,10 +4,26 @@ import { DoDont } from "./DoDont";
 import "./VoiceSection.css";
 
 const TRAITS = [
-  { name: "Grounded", description: "The voice stays steady and calm, matching the cerulean palette rather than chasing attention." },
-  { name: "Precise", description: "Words state exactly what the software does, with the same rigor as the code behind it." },
-  { name: "Plain", description: "Short sentences and common words let any reader, human or LLM agent, apply the voice without interpretation." },
-  { name: "Quietly warm", description: "The tone is friendly in a restrained way, like a well-made tool handed over without a sales pitch." },
+  {
+    name: "Grounded",
+    description:
+      "The voice stays steady and calm, matching the cerulean palette rather than chasing attention.",
+  },
+  {
+    name: "Precise",
+    description:
+      "Words state exactly what the software does, with the same rigor as the code behind it.",
+  },
+  {
+    name: "Plain",
+    description:
+      "Short sentences and common words let any reader, human or LLM agent, apply the voice without interpretation.",
+  },
+  {
+    name: "Quietly warm",
+    description:
+      "The tone is friendly in a restrained way, like a well-made tool handed over without a sales pitch.",
+  },
 ];
 
 export function VoiceSection() {
@@ -16,14 +32,14 @@ export function VoiceSection() {
       <div className="section-head">
         <h2>Voice &amp; tone</h2>
         <p>
-          Written with moonshotai/kimi-k3 via OpenRouter, grounded in what's
-          actually true about the projects — not invented marketing.
+          Written with moonshotai/kimi-k3 via OpenRouter, grounded in what's actually true about the
+          projects — not invented marketing.
         </p>
       </div>
 
       <p className="essence-quote">
-        "Calm, precise software for daily life, built with engineering rigor
-        and the cool confidence of cerulean and slate."
+        "Calm, precise software for daily life, built with engineering rigor and the cool confidence
+        of cerulean and slate."
       </p>
 
       <div className="trait-grid">
@@ -58,7 +74,9 @@ export function VoiceSection() {
           <span className="toast">Entry saved.</span>
         </div>
         <div className="row">
-          <div className="error-msg">The entry could not be saved. Nothing was lost. Try again.</div>
+          <div className="error-msg">
+            The entry could not be saved. Nothing was lost. Try again.
+          </div>
         </div>
         <div className="row btn-row">
           <Button variant="primary">Add entry</Button>

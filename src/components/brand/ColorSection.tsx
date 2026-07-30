@@ -38,18 +38,16 @@ export function ColorSection() {
       <div className="section-head">
         <h2>Color</h2>
         <p>
-          Generated in OKLCH for perceptual uniformity, anchored on five
-          fixed hex values from the source guideline document. Click any
-          swatch to copy its hex.
+          Generated in OKLCH for perceptual uniformity, anchored on five fixed hex values from the
+          source guideline document. Click any swatch to copy its hex.
         </p>
       </div>
 
       <div className="scale-block">
         <h3>Cerulean — primary</h3>
         <p className="role">
-          Use cerulean-600 (<code>#007BA7</code>, the exact brand anchor) for
-          solid buttons and links. Use cerulean-700 for accessible body text
-          on white (7.2:1 contrast).
+          Use cerulean-600 (<code>#007BA7</code>, the exact brand anchor) for solid buttons and
+          links. Use cerulean-700 for accessible body text on white (7.2:1 contrast).
         </p>
         <SwatchRow scale="cerulean" steps={COLOR_SCALES.cerulean} />
       </div>
@@ -57,7 +55,8 @@ export function ColorSection() {
       <div className="scale-block">
         <h3>Sky — secondary</h3>
         <p className="role">
-          Hover states, secondary buttons, info messages. Sky-400 (<code>#5FACDF</code>) is the exact brand anchor.
+          Hover states, secondary buttons, info messages. Sky-400 (<code>#5FACDF</code>) is the
+          exact brand anchor.
         </p>
         <SwatchRow scale="sky" steps={COLOR_SCALES.sky} />
       </div>
@@ -73,7 +72,8 @@ export function ColorSection() {
       <div className="scale-block">
         <h3>Slate — neutral</h3>
         <p className="role">
-          Cool-tinted neutral for text, borders, and surfaces. Slate-800 (<code>#2F4154</code>) is the exact brand anchor.
+          Cool-tinted neutral for text, borders, and surfaces. Slate-800 (<code>#2F4154</code>) is
+          the exact brand anchor.
         </p>
         <SwatchRow scale="slate" steps={COLOR_SCALES.slate} />
       </div>
@@ -81,9 +81,8 @@ export function ColorSection() {
       <div className="scale-block">
         <h3>Semantic</h3>
         <p className="role">
-          Success reuses mint and info reuses sky, per the source
-          guideline's own usage table. Warning and error are brand-agnostic
-          and unchanged from the prior kit.
+          Success reuses mint and info reuses sky, per the source guideline's own usage table.
+          Warning and error are brand-agnostic and unchanged from the prior kit.
         </p>
         <div className="semantic-row">
           {SEMANTIC_ALERTS.map((alert) => (
@@ -98,9 +97,8 @@ export function ColorSection() {
       <div className="scale-block">
         <h3>Functional</h3>
         <p className="role">
-          Overlay, selection, and focus treatments. Derived from the core
-          scales with color-mix() and themed with light-dark(), so they
-          follow both system and data-theme dark mode.
+          Overlay, selection, and focus treatments. Derived from the core scales with color-mix()
+          and themed with light-dark(), so they follow both system and data-theme dark mode.
         </p>
         <div className="functional-row">
           {FUNCTIONAL_COLORS.map((color) => (

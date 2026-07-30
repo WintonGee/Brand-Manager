@@ -29,13 +29,13 @@ export function UsageSection() {
       </pre>
 
       <p className="usage-note">
-        Version 3.0.0. Requires Baseline 2024 browsers (light-dark(), color-mix()); pin v2 for
-        older ones. Changes are tracked in the{" "}
+        Version 3.0.0. Requires Baseline 2024 browsers (light-dark(), color-mix()); pin v2 for older
+        ones. Changes are tracked in the{" "}
         <a href="https://github.com/WintonGee/Brand-Manager/blob/main/CHANGELOG.md">changelog</a>.
       </p>
       <p className="usage-note">
-        Building with an LLM agent? Point it at <a href="/llms.txt">/llms.txt</a> first — it links to{" "}
-        <a href="/brand.json">/brand.json</a> for every token value and the full voice/tone spec.
+        Building with an LLM agent? Point it at <a href="/llms.txt">/llms.txt</a> first — it links
+        to <a href="/brand.json">/brand.json</a> for every token value and the full voice/tone spec.
       </p>
     </section>
   );

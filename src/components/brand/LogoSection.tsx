@@ -16,31 +16,56 @@ export function LogoSection() {
       <div className="section-head">
         <h2>Logo</h2>
         <p>
-          An icon-only mark — a fingerprint/swirl built from rounded line
-          segments, no wordmark baked in. Pair it live with the "Winton Gee"
-          wordmark set in Baloo 2 rather than a combined lockup file.
+          An icon-only mark — a fingerprint/swirl built from rounded line segments, no wordmark
+          baked in. Pair it live with the "Winton Gee" wordmark set in Baloo 2 rather than a
+          combined lockup file.
         </p>
       </div>
 
       <div className="logo-showcase">
         <div className="logo-tile logo-tile-light">
-          <img src="/logo-mark.png" width={64} height={64} alt="Winton Gee mark, cerulean, on light" />
+          <img
+            src="/logo-mark.png"
+            width={64}
+            height={64}
+            alt="Winton Gee mark, cerulean, on light"
+          />
           <span className="logo-tile-label">On light</span>
         </div>
         <div className="logo-tile logo-tile-dark">
-          <img src="/logo-mark-dark.png" width={64} height={64} alt="Winton Gee mark, whisper, on dark" />
+          <img
+            src="/logo-mark-dark.png"
+            width={64}
+            height={64}
+            alt="Winton Gee mark, whisper, on dark"
+          />
           <span className="logo-tile-label">On dark</span>
         </div>
         <div className="logo-tile logo-tile-light">
-          <img src="/logo-mark-mint.png" width={64} height={64} alt="Winton Gee mark, mint accent colorway" />
+          <img
+            src="/logo-mark-mint.png"
+            width={64}
+            height={64}
+            alt="Winton Gee mark, mint accent colorway"
+          />
           <span className="logo-tile-label">Mint accent</span>
         </div>
         <div className="logo-tile logo-tile-light">
-          <img src="/logo-mark-skyblue.png" width={64} height={64} alt="Winton Gee mark, sky accent colorway" />
+          <img
+            src="/logo-mark-skyblue.png"
+            width={64}
+            height={64}
+            alt="Winton Gee mark, sky accent colorway"
+          />
           <span className="logo-tile-label">Sky accent</span>
         </div>
         <div className="logo-tile logo-tile-light">
-          <img src="/logo-mark-slate.png" width={64} height={64} alt="Winton Gee mark, slate accent colorway" />
+          <img
+            src="/logo-mark-slate.png"
+            width={64}
+            height={64}
+            alt="Winton Gee mark, slate accent colorway"
+          />
           <span className="logo-tile-label">Slate accent</span>
         </div>
       </div>
@@ -48,11 +73,17 @@ export function LogoSection() {
       <div className="logo-rules">
         <Card>
           <h4>Clearspace</h4>
-          <p>Keep clear space equal to the mark's height on every side. No text, edge, or other mark enters that space.</p>
+          <p>
+            Keep clear space equal to the mark's height on every side. No text, edge, or other mark
+            enters that space.
+          </p>
         </Card>
         <Card>
           <h4>Minimum size</h4>
-          <p>40px. The linework is fine and detailed — below that it degrades into an illegible blur, higher than a typical monogram's minimum.</p>
+          <p>
+            40px. The linework is fine and detailed — below that it degrades into an illegible blur,
+            higher than a typical monogram's minimum.
+          </p>
         </Card>
       </div>
 
