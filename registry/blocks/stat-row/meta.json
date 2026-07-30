@@ -1,0 +1,7 @@
+{
+  "type": "registry:block",
+  "title": "Stat row",
+  "description": "A KPI row for dashboards. Caps at nine metrics because readers stop scanning past roughly nine figures on one screen, and throws in development rather than silently degrading.",
+  "files": [{ "path": "StatRow.tsx", "target": "components/brand/StatRow.tsx" }],
+  "docs": "Order matters more than placement: put the most important metric first, since left-to-right readers scan in an F pattern and dwell upper-left. Values are pre-formatted strings; format money from integer cents before passing it in. Values render in the mono face with tabular figures so columns align."
+}

@@ -1,0 +1,7 @@
+{
+  "type": "registry:block",
+  "title": "Data table",
+  "description": "Semantic table with caption, scoped headers, keyboard-sortable columns, and a density switch that reduces padding without ever shrinking hit areas below the WCAG 2.2 24px floor.",
+  "files": [{ "path": "DataTable.tsx", "target": "components/brand/DataTable.tsx" }],
+  "docs": "Set `numeric` on money and count columns for right alignment and tabular figures; format money from integer cents upstream. Sorting is a <button> inside <th> with aria-sort, so it works from the keyboard and needs no drag affordance. Wide tables scroll inside their own container so the page body never scrolls sideways."
+}

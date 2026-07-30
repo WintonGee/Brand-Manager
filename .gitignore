@@ -12,3 +12,7 @@ public/v*/
 
 # generated: DTCG token export (scripts/build-dtcg-tokens.mjs)
 public/tokens.json
+
+# generated: shadcn registry (scripts/build-registry.mjs)
+public/r/
+registry.json

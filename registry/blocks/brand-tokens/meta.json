@@ -1,0 +1,7 @@
+{
+  "type": "registry:theme",
+  "title": "Winton Gee brand tokens",
+  "description": "Cerulean/sky/mint/slate design tokens, type scale, motion, and WCAG 2.2 hit-area tokens. The base every other wintongee registry item depends on.",
+  "generateCssVarsFromBrand": true,
+  "docs": "Full primitive set and reset: link https://brand.wintongee.com/v3/global.css. Token reference: https://brand.wintongee.com/brand.json. DTCG export: https://brand.wintongee.com/tokens.json"
+}

@@ -4,6 +4,20 @@ All notable changes to this project, the default brand kit for wintongee.com pro
 
 The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [3.2.0] - 2026-07-29
+
+### Added
+
+- Four installable registry blocks: `landing-hero`, `stat-row`, `dashboard-shell`, and `data-table`. Each encodes a design or accessibility rule in code rather than in prose — `landing-hero` cannot express two primary CTAs, `stat-row` throws past nine metrics, `dashboard-shell` sets `--scroll-offset` to its topbar height (SC 2.4.11), and `data-table`'s compact density never shrinks hit areas below the 24px floor (SC 2.5.8).
+- `r/index.json` — a served index of every registry item, so consumers can discover what exists without guessing names.
+
+### Changed
+
+- `public/r/**` and `registry.json` are now **generated** by `scripts/build-registry.mjs` from sources in `registry/blocks/`, and are gitignored. `brand-tokens`' `cssVars` are derived from `brand.json` instead of hand-copied: the previous release typed nine colour values twice and test-guarded only three of them.
+- The build refuses any block file containing a hex literal or an unpinned `global.css` URL. Blocks are copied into consumer repos and may never be revisited, so both are release-blocking rather than review comments.
+- `stack.registry` in `brand.json` now points at the index and names every block.
+- No token value changed. Every colour scale, semantic hex, font stack, type scale, spacing, radius, and shadow resolves byte-identical to 3.1.0.
+
 ## [3.1.0] - 2026-07-29
 
 ### Added

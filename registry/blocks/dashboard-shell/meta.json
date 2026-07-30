@@ -1,0 +1,9 @@
+{
+  "type": "registry:block",
+  "title": "Dashboard shell",
+  "description": "Sidebar, sticky topbar, and content area. Sets --scroll-offset to the topbar height so focused elements are never hidden beneath it, which is the concrete fix for WCAG 2.2 SC 2.4.11.",
+  "files": [
+    { "path": "DashboardShell.tsx", "target": "components/brand/DashboardShell.tsx" }
+  ],
+  "docs": "If you change TOPBAR_HEIGHT, the --scroll-offset override follows it automatically; do not hardcode a second value. The mobile toggle is a real <button> with aria-expanded and aria-controls, and the sidebar is a <nav> with an accessible name. Requires a .sr-only utility, which global.css provides."
+}
