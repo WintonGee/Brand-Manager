@@ -16,9 +16,8 @@ export function LogoSection() {
       <div className="section-head">
         <h2>Logo</h2>
         <p>
-          An icon-only mark: a fingerprint/swirl built from rounded line segments, with no wordmark
-          baked in. Pair it live with the "Winton Gee" wordmark set in Figtree rather than a
-          combined lockup file.
+          A crest: a crowned shield with the initials W and G, two snakes, and a ring. Pair it live
+          with the "Winton Gee" wordmark set in Figtree.
         </p>
       </div>
 
@@ -27,8 +26,8 @@ export function LogoSection() {
           <div key={c.src} className={`logo-tile logo-tile-${c.tile}`}>
             <img
               src={c.src}
-              width={64}
-              height={64}
+              width={112}
+              height={112}
               alt={`Winton Gee mark, ${c.name.toLowerCase()}`}
             />
             <span className="logo-tile-label">
@@ -49,8 +48,8 @@ export function LogoSection() {
         <Card>
           <h4>Minimum size</h4>
           <p>
-            40px. The linework is fine and detailed, so below that it degrades into an illegible
-            blur, higher than a typical monogram's minimum.
+            48px. Below that the crown and snakes blur, so use the favicon, which keeps only the
+            initials and chevron.
           </p>
         </Card>
       </div>
