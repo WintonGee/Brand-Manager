@@ -6,7 +6,7 @@
   "version": "4.1.0",
   "lastUpdated": "2026-12-13",
   "browserBaseline": "v4 uses light-dark() and color-mix() (Baseline 2024). Consumers on older browsers should pin v2.",
-  "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. v4 is an original kit: deep pine and leaf greens on warm oat surfaces with a brass highlight, pill-shaped buttons, soft cards, Figtree for display and body, Lora as an accent serif, Barlow Condensed for labels, and the existing fingerprint/swirl mark recolored to match.",
+  "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. v4 is an original kit: deep pine and leaf greens on warm oat surfaces with a brass highlight, pill-shaped buttons, soft cards, Figtree for display and body, Lora as an accent serif, Barlow Condensed for labels, and the a crest logo to match.",
   "usage": {
     "globalCss": "https://brand.wintongee.com/v4/global.css",
     "versions": {
@@ -523,7 +523,7 @@
   },
   "generatedWith": {
     "colorSystem": "OKLCH scale generation + WCAG contrast validation, computed directly (not model-generated) from the anchor hex values listed in color.model. Contrast is re-asserted on every test run.",
-    "logoSource": "Icon-only mark supplied as 512px RGBA PNG artwork; the v4 colorways are recolors of the same artwork with alpha preserved. No vector source exists, so no SVG lockup exists in this kit.",
+    "logoSource": "The crest artwork in brand/crest-source.png. The v4 colorways, favicons and icons are cut from it by scripts/build-logo.py.",
     "fonts": "All four faces are open-license Google Fonts, chosen so every consumer can load the kit with one public URL.",
     "voiceCopy": "Unchanged from the prior kit apart from palette references: grounded in facts about the existing wintongee.com site and project suite."
   }
