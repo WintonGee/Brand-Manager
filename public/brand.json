@@ -450,7 +450,7 @@
     "width": "2px",
     "offset": "2px",
     "color": "var(--color-primary)",
-    "note": "Consumed by the shared :focus-visible rule. The color follows the theme's primary, so the ring is pine-700 in light and leaf-400 in dark."
+    "note": "Consumed by the shared :focus-visible rule. The color follows the theme's primary, so the ring is pine-700 in light and leaf-400 in dark. On --color-band surfaces pine-700 is under 3:1, so re-point the ring there: --focus-ring-color: var(--color-band-text)."
   },
   "a11y": {
     "targetMin": "24px",

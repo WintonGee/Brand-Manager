@@ -16,6 +16,10 @@
   color: var(--color-text-muted);
   transition: border-color 0.15s ease, color 0.15s ease;
 }
+/* Fixed over both the band and the page: keep the ring on the toggle's own surface. */
+.theme-toggle:focus-visible {
+  outline-offset: 0;
+}
 .theme-toggle:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);

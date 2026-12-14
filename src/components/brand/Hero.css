@@ -1,6 +1,7 @@
 header.hero {
   background: var(--color-band);
   color: var(--color-band-text);
+  --focus-ring-color: var(--color-band-text);
 }
 
 .hero-inner {

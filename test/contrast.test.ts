@@ -94,3 +94,18 @@ describe("theme-invariant fills", () => {
     expect(neutral.scale["950"]).toBe("#0E1512");
   });
 });
+
+describe("focus ring on the band", () => {
+  const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+
+  it("needs re-pointing there, because the light primary is under 3:1 on the band", () => {
+    expect(contrast(hex("light", "primary"), hex("light", "band"))).toBeLessThan(3);
+    expect(contrast(hex("light", "bandText"), hex("light", "band"))).toBeGreaterThanOrEqual(3);
+  });
+
+  it("re-points it on every band surface of the showcase site", () => {
+    for (const file of ["src/components/brand/Hero.css", "src/components/brand/Footer.css"]) {
+      expect(read(file), file).toContain("--focus-ring-color: var(--color-band-text);");
+    }
+  });
+});

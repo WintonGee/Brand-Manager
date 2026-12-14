@@ -1,6 +1,7 @@
 footer.site-footer {
   background: var(--color-band);
   color: var(--oat-300);
+  --focus-ring-color: var(--color-band-text);
 }
 .site-footer-inner {
   padding-block: var(--space-10);
