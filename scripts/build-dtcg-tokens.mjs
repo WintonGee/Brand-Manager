@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseAlias, RAMP_KEYS } from "./theme-aliases.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const brand = JSON.parse(readFileSync(resolve(root, "public/brand.json"), "utf8"));
@@ -42,32 +43,39 @@ function bezierToArray(str) {
 
 const tokens = {};
 
-// --- Primitive color ramps: cerulean, sky, slate, mint ---
-for (const key of ["primary", "secondary", "neutral", "success"]) {
+// --- Primitive color ramps: pine, leaf, oat, brass ---
+for (const key of RAMP_KEYS) {
   const group = brand.color[key];
   tokens[group.name] = { $type: "color" };
   for (const [step, hex] of Object.entries(group.scale)) {
     tokens[group.name][step] = { $value: hexToDtcgColor(hex) };
   }
 }
-tokens.whisper = {
-  $type: "color",
-  $root: { $value: hexToDtcgColor(brand.color.backgroundBase.hex) },
-};
 
-// --- Semantic colors, aliased to primitives ---
+// --- Semantic colors, aliased to primitives (light theme, from brand.json) ---
+/** "oat-700" -> "{oat.700}"; a literal hex stays a color value. */
+function aliasToken(value) {
+  const parsed = parseAlias(brand, value);
+  return "hex" in parsed ? hexToDtcgColor(parsed.hex) : `{${parsed.ramp}.${parsed.step}}`;
+}
+const light = brand.color.themeAliases.light;
 tokens.color = {
   $type: "color",
-  primary: { $value: "{cerulean.600}", $description: brand.color.primary.role },
-  "primary-hover": { $value: "{cerulean.700}" },
-  accent: { $value: "{sky.600}" },
-  "accent-hover": { $value: "{sky.700}" },
-  text: { $value: "{slate.900}" },
-  "text-muted": { $value: "{slate.700}" },
-  border: { $value: "{slate.200}" },
-  "border-strong": { $value: "{slate.300}" },
-  success: { $value: "{mint.600}" },
-  info: { $value: "{sky.600}" },
+  bg: { $value: aliasToken(light.bg) },
+  surface: { $value: aliasToken(light.surface) },
+  primary: { $value: aliasToken(light.primary), $description: brand.color.primary.role },
+  "primary-hover": { $value: aliasToken(light.primaryHover) },
+  "primary-text": { $value: aliasToken(light.primaryText) },
+  accent: { $value: aliasToken(light.accent) },
+  "accent-hover": { $value: aliasToken(light.accentHover) },
+  text: { $value: aliasToken(light.text) },
+  "text-muted": { $value: aliasToken(light.textMuted) },
+  border: { $value: aliasToken(light.border) },
+  "border-strong": { $value: aliasToken(light.borderStrong) },
+  band: { $value: aliasToken(light.band), $description: brand.color.band.role },
+  "band-text": { $value: aliasToken(light.bandText) },
+  success: { $value: aliasToken(`${brand.color.secondary.name}-600`) },
+  info: { $value: hexToDtcgColor(brand.color.semantic.info["600"]) },
 };
 
 // --- Spacing ---
@@ -76,10 +84,10 @@ for (const [step, value] of Object.entries(brand.spacing.scale)) {
   tokens.space[step] = { $value: remOrPxToDimension(value) };
 }
 
-// --- Radius (skip `default`, an alias-by-name, and `full`, a sentinel) ---
+// --- Radius (skip `default`, an alias-by-name, `full`, a sentinel, and `note`) ---
 tokens.radius = { $type: "dimension" };
 for (const [name, value] of Object.entries(brand.radius)) {
-  if (name === "default" || name === "full") continue;
+  if (name === "default" || name === "full" || name === "note") continue;
   tokens.radius[name] = { $value: remOrPxToDimension(value) };
 }
 tokens.radius.full = { $value: { value: 9999, unit: "px" } };

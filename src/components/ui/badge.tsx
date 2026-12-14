@@ -3,11 +3,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 font-mono text-xs font-medium px-3 py-1 rounded-brand-full",
+  "inline-flex items-center gap-1 font-(family-name:--font-label) text-sm font-semibold leading-[1.2] uppercase tracking-brand-caps px-3 py-1 rounded-brand-full",
   {
     variants: {
       variant: {
-        neutral: "bg-brand-slate-100 text-brand-slate-700",
+        neutral:
+          "bg-[light-dark(var(--oat-200),var(--oat-800))] text-[light-dark(var(--oat-800),var(--oat-200))]",
         success: "bg-brand-success-100 text-brand-success-700",
         warning: "bg-brand-warning-100 text-brand-warning-700",
         error: "bg-brand-error-100 text-brand-error-700",

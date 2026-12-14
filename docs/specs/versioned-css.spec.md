@@ -1,5 +1,7 @@
 # TASK_SPEC: Publish a major-versioned global.css path
 
+> **Superseded in v4.0.0 (2026-12-13).** `public/v3/global.css` is now tracked and frozen, the build copies `brand/global.css` to `public/v<major>/global.css`, and the unversioned `/global.css` stays on v3 until v4 is promoted; it no longer "always serves the newest major". See `test/frozen-css.test.ts` and CHANGELOG 4.0.0. The text below is the original v3.1 task, kept as history.
+
     spec_id:   versioned-css
     tier:      2
     est_files: 5

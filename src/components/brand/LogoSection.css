@@ -1,6 +1,6 @@
 .logo-showcase {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--space-4);
   margin-bottom: var(--space-8);
 }
@@ -10,29 +10,41 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  min-height: 10rem;
+  min-height: 11rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   padding: var(--space-6);
+  text-align: center;
 }
 .logo-tile-light {
   background: #ffffff;
+  border-color: var(--oat-200);
 }
-.logo-tile-dark {
-  background: var(--slate-900);
-  border-color: var(--slate-800);
+.logo-tile-band {
+  background: var(--color-band);
+  border-color: var(--color-band);
 }
 .logo-tile img {
   max-width: 100%;
   height: auto;
 }
 .logo-tile-label {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--slate-500);
+  color: var(--oat-700);
 }
-.logo-tile-dark .logo-tile-label {
-  color: var(--slate-400);
+.logo-tile-label strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--oat-950);
+}
+.logo-tile-band .logo-tile-label {
+  color: var(--oat-300);
+}
+.logo-tile-band .logo-tile-label strong {
+  color: var(--oat-100);
 }
 
 .logo-rules {

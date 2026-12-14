@@ -1,17 +1,17 @@
 pre.code-block {
-  background: var(--slate-900);
-  color: var(--slate-100);
-  border-radius: var(--radius-md);
+  background: var(--color-band);
+  color: var(--oat-100);
+  border-radius: var(--radius-lg);
   padding: var(--space-5);
   overflow-x: auto;
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
 }
 pre.code-block .cmt {
-  color: var(--slate-500);
+  color: var(--oat-400);
 }
 pre.code-block .str {
-  color: var(--cerulean-400);
+  color: var(--brass-200);
 }
 
 .usage-note {

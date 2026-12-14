@@ -34,7 +34,7 @@ describe("DTCG token emitter", () => {
   });
 
   it("emits at least one token per required group", () => {
-    for (const group of ["cerulean", "sky", "slate", "mint", "color", "space", "radius", "font"]) {
+    for (const group of ["pine", "leaf", "oat", "brass", "color", "space", "radius", "font"]) {
       expect(Object.keys(tokens)).toContain(group);
     }
   });
@@ -47,18 +47,18 @@ describe("DTCG token emitter", () => {
   });
 
   it("encodes colors as DTCG color objects, not hex strings", () => {
-    const c600 = (tokens as any).cerulean["600"];
-    expect(c600.$value).toEqual({
+    const p700 = (tokens as any).pine["700"];
+    expect(p700.$value).toEqual({
       colorSpace: "srgb",
-      components: [0, 123 / 255, 167 / 255],
+      components: [11 / 255, 92 / 255, 64 / 255],
       alpha: 1,
-      hex: "#007ba7",
+      hex: "#0b5c40",
     });
   });
 
   it("encodes dimensions as {value, unit} objects", () => {
     expect((tokens as any).space["4"].$value).toEqual({ value: 1, unit: "rem" });
-    expect((tokens as any).radius.md.$value).toEqual({ value: 10, unit: "px" });
+    expect((tokens as any).radius.md.$value).toEqual({ value: 8, unit: "px" });
   });
 
   it("encodes durations and easings with the right types", () => {
@@ -71,7 +71,9 @@ describe("DTCG token emitter", () => {
   });
 
   it("aliases semantic colors to primitives with curly-brace references", () => {
-    expect((tokens as any).color.primary.$value).toBe("{cerulean.600}");
+    const { color } = tokens as Record<string, Record<string, { $value: unknown }>>;
+    expect(color.primary.$value).toBe("{pine.700}");
+    expect(color.text.$value).toBe("{oat.950}");
   });
 
   it("uses only legal name characters", () => {

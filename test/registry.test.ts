@@ -54,9 +54,11 @@ describe("shadcn registry", () => {
       light: Record<string, string>;
       dark: Record<string, string>;
     };
-    expect(cssVars.light["brand-primary"]).toBe(brand.color.primary.scale["600"].toLowerCase());
-    expect(cssVars.dark["brand-primary"]).toBe(brand.color.primary.scale["500"].toLowerCase());
-    expect(cssVars.light["brand-text"]).toBe(brand.color.neutral.scale["900"].toLowerCase());
+    expect(cssVars.light["brand-primary"]).toBe(brand.color.primary.scale["700"].toLowerCase());
+    expect(cssVars.dark["brand-primary"]).toBe(brand.color.secondary.scale["400"].toLowerCase());
+    expect(cssVars.light["brand-text"]).toBe(brand.color.neutral.scale["950"].toLowerCase());
+    expect(cssVars.light["brand-bg"]).toBe(brand.color.backgroundBase.hex.toLowerCase());
+    expect(cssVars.light["brand-band"]).toBe(brand.color.band.hex.toLowerCase());
     expect(cssVars.dark["brand-border"]).toBe(brand.color.neutral.scale["800"].toLowerCase());
     expect(cssVars.theme["target-min"]).toBe(brand.a11y.targetMin);
     expect(cssVars.theme["target-min-comfortable"]).toBe(brand.a11y.targetMinComfortable);

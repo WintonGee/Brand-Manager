@@ -51,7 +51,7 @@
 .swatch .copied-tag {
   position: absolute;
   inset: 0;
-  background: var(--cerulean-600);
+  background: var(--pine-700);
   color: #fff;
   display: none;
   align-items: center;

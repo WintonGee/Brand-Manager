@@ -4,6 +4,40 @@ All notable changes to this project, the default brand kit for wintongee.com pro
 
 The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [4.0.0] - 2026-12-13
+
+A new, original visual identity: deep greens on warm oat surfaces. Pin `/v4/global.css` to adopt it.
+
+### Added
+
+- `/v4/global.css`, built from the new tracked source `brand/global.css`.
+- Color ramps `pine` (primary, anchor 700 `#0B5C40`, band 900 `#183A2F`), `leaf` (secondary/accent and success, anchor 600 `#12805A`, tint 100 `#D6ECE1`), `brass` (decorative highlight, anchor 400 `#C2A05C`), and `oat` (oat-toned neutral, 100 `#F3F1EC`, 200 `#EAE6DF`, 950 `#0E1512`).
+- Tokens `--color-band`, `--color-band-text`, `--font-accent` (Lora), `--font-label` (Barlow Condensed), and `--press-scale`.
+- Logo colorways `logo-mark-leaf.png`, `logo-mark-brass.png`, and `logo-mark-ink.png`.
+- Tests that assert WCAG AA for every theme text/background pair in both schemes, check that the CSS ships the theme aliases `brand.json` documents, keep every v3 semantic token and primitive class, and pin the sha256 of the frozen stylesheets.
+
+### Changed
+
+- Fonts: Figtree for display and body (replacing Baloo 2 and Inter), Lora as an accent serif, and Barlow Condensed for labels. JetBrains Mono is unchanged.
+- Shape: buttons and badges are full pills, and buttons press to `scale(0.97)` except under reduced motion. Cards use 12px corners with a two-layer `--shadow-md`. The radius scale is now 6/8/12/20px (previously 6/10/16/24px), body text tracks at -0.01em, and badges use uppercase condensed labels.
+- Theme aliases: the light theme uses an oat-100 background, white surface, oat-950 text, and a pine-700 primary with white text. The dark theme uses an oat-950 background, oat-900 surface, and a leaf-400 primary with oat-950 text. Accent text in light is leaf-700, because leaf-600 is 4.4:1 on oat-100.
+- New marks are `logo-mark-pine.png`, `logo-mark-oat.png`, and `favicon-32-v4.png`. The app icons, `favicon.ico`, `favicon-16.png`, and `og-image.png` were regenerated in place. `logo-mark.png`, `logo-mark-dark.png`, and `favicon-32.png` are unchanged because other sites load them directly.
+- `tokens.json` and the `brand-tokens` registry item resolve their semantic colors from `brand.json` `themeAliases` instead of hardcoded ramp steps. `brand-tokens` now points at `/v4/global.css`.
+- `.btn-secondary` is now outlined in the primary color, and ghost and secondary hovers tint from the primary, so they work in both themes.
+- `.input` borders use oat-500 so the field edge keeps 3:1 contrast (SC 1.4.11).
+
+### Removed
+
+- Ramps `cerulean`, `sky`, `mint`, `slate`, and the `--whisper` literal are not in v4. Consumers that used them directly should map them to `pine`, `leaf`, and `oat`, or stay on v3.
+
+### Unchanged on purpose
+
+- `/v3/global.css` is now a tracked, frozen file rather than a build output. Its sha256 is asserted in a test.
+- The unversioned `/global.css` still serves v3 byte for byte, because two apps link it unpinned. It moves to v4 only when v4 is promoted.
+- Warning, error, and info colors are unchanged from v3. Info stays blue so it never reads as success.
+- Voice and accessibility rules are unchanged.
+- The v3 logo colorways stay served at their old URLs, and the cerulean and whisper marks are kept under `/v3/`.
+
 ## [3.2.0] - 2026-07-29
 
 ### Added

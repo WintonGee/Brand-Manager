@@ -6,7 +6,10 @@ export function SpacingSection() {
     <section id="spacing" className="section container">
       <div className="section-head">
         <h2>Spacing &amp; radius</h2>
-        <p>4px base grid. Default corner radius is 10px — soft, not sharp, not a pill.</p>
+        <p>
+          4px base grid. Default corner radius is 8px. Buttons and badges are full pills, cards and
+          alerts use 12px with a soft two-layer shadow.
+        </p>
       </div>
 
       <div className="space-list">

@@ -11,6 +11,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveHex } from "./theme-aliases.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const blocksDir = join(root, "registry/blocks");
@@ -21,45 +22,43 @@ const major = brand.version.split(".")[0];
 const BASE = "https://brand.wintongee.com";
 const TOKENS_URL = `${BASE}/r/brand-tokens.json`;
 
-/** Lowercase hex for a colour ramp step. */
-const step = (ramp, n) => brand.color[ramp].scale[String(n)].toLowerCase();
+/** brand.json themeAliases for one scheme, resolved to the cssVars the item ships. */
+function schemeVars(aliases) {
+  const hex = (key) => resolveHex(brand, aliases[key]);
+  return {
+    "brand-bg": hex("bg"),
+    "brand-surface": hex("surface"),
+    "brand-text": hex("text"),
+    "brand-text-muted": hex("textMuted"),
+    "brand-border": hex("border"),
+    "brand-primary": hex("primary"),
+    "brand-primary-hover": hex("primaryHover"),
+    "brand-primary-text": hex("primaryText"),
+    "brand-accent": hex("accent"),
+    "brand-band": hex("band"),
+    "brand-band-text": hex("bandText"),
+  };
+}
 
 /**
  * cssVars for the theme item, derived from brand.json's own themeAliases so the
  * light/dark mapping cannot drift from the published spec.
  */
 function brandCssVars() {
+  const { fonts } = brand.typography;
   return {
     theme: {
-      "font-sans": brand.typography.fonts.secondary.family,
-      "font-display": brand.typography.fonts.primary.family,
-      "font-mono": brand.typography.fonts.mono.family,
+      "font-sans": fonts.primary.family,
+      "font-display": fonts.primary.family,
+      "font-accent": fonts.accent.family,
+      "font-label": fonts.label.family,
+      "font-mono": fonts.mono.family,
       radius: brand.radius[brand.radius.default],
       "target-min": brand.a11y.targetMin,
       "target-min-comfortable": brand.a11y.targetMinComfortable,
     },
-    light: {
-      "brand-bg": brand.color.backgroundBase.hex.toLowerCase(),
-      "brand-surface": "#ffffff",
-      "brand-text": step("neutral", 900),
-      "brand-text-muted": step("neutral", 700),
-      "brand-border": step("neutral", 200),
-      "brand-primary": step("primary", 600),
-      "brand-primary-hover": step("primary", 700),
-      "brand-primary-text": "#ffffff",
-      "brand-accent": step("secondary", 600),
-    },
-    dark: {
-      "brand-bg": step("neutral", 950),
-      "brand-surface": step("neutral", 900),
-      "brand-text": brand.color.backgroundBase.hex.toLowerCase(),
-      "brand-text-muted": step("neutral", 400),
-      "brand-border": step("neutral", 800),
-      "brand-primary": step("primary", 500),
-      "brand-primary-hover": step("primary", 400),
-      "brand-primary-text": step("neutral", 950),
-      "brand-accent": step("secondary", 400),
-    },
+    light: schemeVars(brand.color.themeAliases.light),
+    dark: schemeVars(brand.color.themeAliases.dark),
   };
 }
 

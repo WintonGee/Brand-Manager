@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const brand = JSON.parse(readFileSync(new URL("../public/brand.json", import.meta.url), "utf8"));
-const css = readFileSync(new URL("../public/global.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("../brand/global.css", import.meta.url), "utf8");
 
 describe("WCAG 2.2 token coverage", () => {
   it("declares the target-size floor (--target-min: 24px)", () => {

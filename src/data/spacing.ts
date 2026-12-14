@@ -26,8 +26,8 @@ export interface RadiusSample {
 
 export const RADIUS_SAMPLES: RadiusSample[] = [
   { key: "sm", label: "sm · 6px", radius: "6px" },
-  { key: "md", label: "md · 10px", radius: "10px" },
-  { key: "lg", label: "lg · 16px", radius: "16px" },
-  { key: "xl", label: "xl · 24px", radius: "24px" },
+  { key: "md", label: "md · 8px", radius: "8px" },
+  { key: "lg", label: "lg · 12px", radius: "12px" },
+  { key: "xl", label: "xl · 20px", radius: "20px" },
   { key: "full", label: "full", radius: "9999px" },
 ];
