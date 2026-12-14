@@ -21,7 +21,7 @@ A new, original visual identity: deep greens on warm oat surfaces. Pin `/v4/glob
 - Fonts: Figtree for display and body (replacing Baloo 2 and Inter), Lora as an accent serif, and Barlow Condensed for labels. JetBrains Mono is unchanged.
 - Shape: buttons and badges are full pills, and buttons press to `scale(0.97)` except under reduced motion. Cards use 12px corners with a two-layer `--shadow-md`. The radius scale is now 6/8/12/20px (previously 6/10/16/24px), body text tracks at -0.01em, and badges use uppercase condensed labels.
 - Theme aliases: the light theme uses an oat-100 background, white surface, oat-950 text, and a pine-700 primary with white text. The dark theme uses an oat-950 background, oat-900 surface, and a leaf-400 primary with oat-950 text. Accent text in light is leaf-700, because leaf-600 is 4.4:1 on oat-100.
-- `logo-mark.png` is now pine, and `logo-mark-dark.png` is now oat. The favicons, app icons, and `og-image.png` were regenerated to match.
+- New marks are `logo-mark-pine.png`, `logo-mark-oat.png`, and `favicon-32-v4.png`. The app icons, `favicon.ico`, `favicon-16.png`, and `og-image.png` were regenerated in place. `logo-mark.png`, `logo-mark-dark.png`, and `favicon-32.png` are unchanged because other sites load them directly.
 - `tokens.json` and the `brand-tokens` registry item resolve their semantic colors from `brand.json` `themeAliases` instead of hardcoded ramp steps. `brand-tokens` now points at `/v4/global.css`.
 - `.btn-secondary` is now outlined in the primary color, and ghost and secondary hovers tint from the primary, so they work in both themes.
 - `.input` borders use oat-500 so the field edge keeps 3:1 contrast (SC 1.4.11).
