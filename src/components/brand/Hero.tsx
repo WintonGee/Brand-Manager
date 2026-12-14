@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <header className="hero">
       <div className="hero-inner container">
-        <img className="hero-mark" src="/logo-mark-dark.png" width={88} height={88} alt="" />
+        <img className="hero-mark" src="/logo-mark-oat.png" width={88} height={88} alt="" />
         <p className="eyebrow">Brand kit · v4</p>
         <h1 className="wordmark">Winton Gee</h1>
         <p className="tagline">Precise tools for daily life.</p>

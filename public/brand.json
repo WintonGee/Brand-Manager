@@ -17,7 +17,7 @@
     "instructions": "Link v4/global.css directly in any new project for ready-to-use design tokens (CSS custom properties) and a minimal reset/primitive set (.btn, .card, .badge, .input, .alert, .kbd). No build step or npm install required. Every semantic token name and primitive class from v3 still exists, so moving from v3 is a URL change plus the new font link below; only the primitive ramp names changed (cerulean/sky/mint/slate/whisper became pine/leaf/brass/oat).",
     "fontLink": "https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
     "socialImage": "https://brand.wintongee.com/og-image.png",
-    "favicon": "https://brand.wintongee.com/favicon-32.png",
+    "favicon": "https://brand.wintongee.com/favicon-32-v4.png",
     "webManifest": "https://brand.wintongee.com/site.webmanifest"
   },
   "stack": {
@@ -64,12 +64,12 @@
   "logo": {
     "concept": "A compass-drawn fingerprint/swirl icon built entirely from rounded line segments, used standalone with no wordmark baked into the artwork. Supplied as raster (PNG) artwork only, in five v4 colorways: pine (primary, for light surfaces), oat (near-white, for dark surfaces and the pine band), plus leaf, brass, and ink as accent variants. On the page it is always paired live with the 'Winton Gee' wordmark set in Figtree (HTML text, not baked into the image) rather than a combined lockup file.",
     "assets": {
-      "markPng": "https://brand.wintongee.com/logo-mark.png",
-      "markDarkPng": "https://brand.wintongee.com/logo-mark-dark.png",
+      "markPng": "https://brand.wintongee.com/logo-mark-pine.png",
+      "markDarkPng": "https://brand.wintongee.com/logo-mark-oat.png",
       "markLeafPng": "https://brand.wintongee.com/logo-mark-leaf.png",
       "markBrassPng": "https://brand.wintongee.com/logo-mark-brass.png",
       "markInkPng": "https://brand.wintongee.com/logo-mark-ink.png",
-      "favicon32": "https://brand.wintongee.com/favicon-32.png",
+      "favicon32": "https://brand.wintongee.com/favicon-32-v4.png",
       "legacy": "v3 colorways stay served: logo-mark-mint.png, logo-mark-skyblue.png, logo-mark-slate.png at their old URLs, and the v3 cerulean and whisper marks at /v3/logo-mark.png and /v3/logo-mark-dark.png.",
       "note": "No vector (SVG) source exists for this mark, only raster PNGs at 512px. There is no combined mark+wordmark lockup file; compose the mark image alongside text set in Figtree instead."
     },

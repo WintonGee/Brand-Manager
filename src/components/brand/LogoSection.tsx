@@ -3,8 +3,8 @@ import { DoDont } from "./DoDont";
 import "./LogoSection.css";
 
 const COLORWAYS = [
-  { src: "/logo-mark.png", name: "Pine", note: "Primary, on light", tile: "light" },
-  { src: "/logo-mark-dark.png", name: "Oat", note: "On the pine band and dark", tile: "band" },
+  { src: "/logo-mark-pine.png", name: "Pine", note: "Primary, on light", tile: "light" },
+  { src: "/logo-mark-oat.png", name: "Oat", note: "On the pine band and dark", tile: "band" },
   { src: "/logo-mark-leaf.png", name: "Leaf", note: "Accent, on light", tile: "light" },
   { src: "/logo-mark-brass.png", name: "Brass", note: "Decorative, on the band", tile: "band" },
   { src: "/logo-mark-ink.png", name: "Ink", note: "Single-color print, on light", tile: "light" },

@@ -22,6 +22,18 @@ describe("frozen stylesheets", () => {
     expect(sha256("public/global.css")).toBe(V3_GLOBAL_CSS);
   });
 
+  it("keeps the images other sites hotlink unchanged at the root", () => {
+    expect(sha256("public/logo-mark.png")).toBe(
+      "14bc878a2ae0e918fd029e1d395851cbdf94a32ddbbaa9da01817226d49e904d",
+    );
+    expect(sha256("public/logo-mark-dark.png")).toBe(
+      "86814927ee96304f7555207e1a978d35493a95c9067237317522a6e906c5b850",
+    );
+    expect(sha256("public/favicon-32.png")).toBe(
+      "2c6d49373f55386a9ae74c9cb778b6ee6d591cdaa64da8a48c126320a87c4129",
+    );
+  });
+
   it("keeps the v3 logo marks served under /v3/", () => {
     expect(sha256("public/v3/logo-mark.png")).toBe(
       "14bc878a2ae0e918fd029e1d395851cbdf94a32ddbbaa9da01817226d49e904d",
