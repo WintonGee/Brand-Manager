@@ -4,14 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center gap-2 font-sans text-sm font-semibold leading-none px-5 py-3 rounded-brand-md border border-transparent cursor-pointer no-underline transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold leading-none tracking-brand-normal px-6 py-3 min-h-(--target-min-comfortable) rounded-brand-full border border-transparent cursor-pointer no-underline transition-[background-color,border-color,color,scale] duration-(--duration-fast) ease-(--ease-standard) active:scale-(--press-scale) motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary: "bg-brand-primary text-brand-primary-text hover:bg-brand-primary-hover",
         secondary:
-          "bg-transparent text-brand-text border-brand-border-strong hover:border-brand-primary hover:text-brand-primary",
-        ghost: "bg-transparent text-brand-primary hover:bg-brand-cerulean-100",
+          "bg-transparent text-brand-primary border-brand-primary hover:bg-brand-primary/8",
+        ghost: "bg-transparent text-brand-primary hover:bg-brand-primary/12",
       },
     },
     defaultVariants: {

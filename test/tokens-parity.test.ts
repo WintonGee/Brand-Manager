@@ -2,12 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const brand = JSON.parse(readFileSync(new URL("../public/brand.json", import.meta.url), "utf8"));
-const css = readFileSync(new URL("../public/global.css", import.meta.url), "utf8");
+// The v4 source. public/global.css is frozen v3; see frozen-css.test.ts.
+const css = readFileSync(new URL("../brand/global.css", import.meta.url), "utf8");
 
 /** Every hex literal declared in a brand.json color scale. */
 function scaleHexes(): { name: string; step: string; hex: string }[] {
   const out: { name: string; step: string; hex: string }[] = [];
-  for (const key of ["primary", "secondary", "neutral", "success"] as const) {
+  for (const key of ["primary", "secondary", "neutral", "highlight"] as const) {
     const group = brand.color[key];
     for (const [step, hex] of Object.entries(group.scale as Record<string, string>)) {
       out.push({ name: group.name, step, hex: hex.toUpperCase() });
@@ -30,9 +31,10 @@ describe("brand.json / global.css parity", () => {
     expect(missing).toEqual([]);
   });
 
-  it("declares the backgroundBase anchor", () => {
-    const hex = brand.color.backgroundBase.hex.toUpperCase();
-    expect(css.toUpperCase()).toContain(hex);
+  it("declares the backgroundBase and band anchors as the ramp steps they name", () => {
+    for (const { name, hex } of [brand.color.backgroundBase, brand.color.band]) {
+      expect(css).toMatch(new RegExp(`--${name}:\\s*${hex}\\s*;`, "i"));
+    }
   });
 
   it("keeps the version in brand.json and the global.css banner in sync", () => {

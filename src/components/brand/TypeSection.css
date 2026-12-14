@@ -44,22 +44,36 @@
 
 .font-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-8);
 }
 .font-cards p.name {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-caps);
   margin-bottom: var(--space-2);
 }
 .font-cards p.sample-sans {
   font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: 700;
+}
+.font-cards p.sample-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--text-xl);
+  letter-spacing: normal;
+}
+.font-cards p.sample-label {
+  font-family: var(--font-label);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 .font-cards p.sample-mono {
   font-family: var(--font-mono);

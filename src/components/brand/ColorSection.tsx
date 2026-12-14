@@ -38,51 +38,54 @@ export function ColorSection() {
       <div className="section-head">
         <h2>Color</h2>
         <p>
-          Generated in OKLCH for perceptual uniformity, anchored on five fixed hex values from the
-          source guideline document. Click any swatch to copy its hex.
+          Generated in OKLCH for perceptual uniformity: four 11-step ramps, each pinned to its brand
+          anchors and interpolated between them. Click any swatch to copy its hex.
         </p>
       </div>
 
       <div className="scale-block">
-        <h3>Cerulean — primary</h3>
+        <h3>Pine, primary</h3>
         <p className="role">
-          Use cerulean-600 (<code>#007BA7</code>, the exact brand anchor) for solid buttons and
-          links. Use cerulean-700 for accessible body text on white (7.2:1 contrast).
+          Pine-700 (<code>#0B5C40</code>) is the solid fill for primary buttons, with white text at
+          8.0:1, and the link color. Pine-900 (<code>#183A2F</code>) is the deep band behind hero
+          and footer surfaces.
         </p>
-        <SwatchRow scale="cerulean" steps={COLOR_SCALES.cerulean} />
+        <SwatchRow scale="pine" steps={COLOR_SCALES.pine} />
       </div>
 
       <div className="scale-block">
-        <h3>Sky — secondary</h3>
+        <h3>Leaf, secondary and success</h3>
         <p className="role">
-          Hover states, secondary buttons, info messages. Sky-400 (<code>#5FACDF</code>) is the
-          exact brand anchor.
+          Leaf-600 (<code>#12805A</code>) is the anchor and the success fill. Accent text uses
+          leaf-700 in light, since leaf-600 is only 4.4:1 on oat. Leaf-400 is the dark-mode primary.
         </p>
-        <SwatchRow scale="sky" steps={COLOR_SCALES.sky} />
+        <SwatchRow scale="leaf" steps={COLOR_SCALES.leaf} />
       </div>
 
       <div className="scale-block">
-        <h3>Mint — success</h3>
+        <h3>Brass, highlight</h3>
         <p className="role">
-          Status messages, icons, tags. Mint-400 (<code>#6BC289</code>) is the exact brand anchor.
+          Brass-400 (<code>#C2A05C</code>) is a warm highlight for rules, icons, and accents on the
+          band. Decorative only: never body text, never the only carrier of meaning.
         </p>
-        <SwatchRow scale="mint" steps={COLOR_SCALES.mint} />
+        <SwatchRow scale="brass" steps={COLOR_SCALES.brass} />
       </div>
 
       <div className="scale-block">
-        <h3>Slate — neutral</h3>
+        <h3>Oat, neutral</h3>
         <p className="role">
-          Cool-tinted neutral for text, borders, and surfaces. Slate-800 (<code>#2F4154</code>) is
-          the exact brand anchor.
+          Warm off-white at the light end, green-cast near-black at the dark end. Oat-100 (
+          <code>#F3F1EC</code>) is the page background; oat-950 (<code>#0E1512</code>) is text in
+          light and the page in dark.
         </p>
-        <SwatchRow scale="slate" steps={COLOR_SCALES.slate} />
+        <SwatchRow scale="oat" steps={COLOR_SCALES.oat} />
       </div>
 
       <div className="scale-block">
         <h3>Semantic</h3>
         <p className="role">
-          Success reuses mint and info reuses sky, per the source guideline's own usage table.
-          Warning and error are brand-agnostic and unchanged from the prior kit.
+          Success reuses leaf. Warning, error, and info are brand-agnostic and unchanged from v3;
+          info stays blue so it never reads as success in an all-green palette.
         </p>
         <div className="semantic-row">
           {SEMANTIC_ALERTS.map((alert) => (

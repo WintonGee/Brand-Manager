@@ -10,8 +10,9 @@ export function ComponentsSection() {
       <div className="section-head">
         <h2>Components</h2>
         <p>
-          Primitives shipped in global.css: buttons, badges, cards, inputs, alerts, and keyboard
-          keys. Rendered live, not screenshots.
+          Primitives shipped in global.css: pill buttons that press to 97% (not under reduced
+          motion), pill badges, soft cards, inputs, alerts, and keyboard keys. Rendered live, not
+          screenshots.
         </p>
       </div>
 
@@ -37,8 +38,9 @@ export function ComponentsSection() {
         <Card>
           <h4>Card</h4>
           <p className="card-note">
-            This box is a shadcn <code>Card</code> — surface color, border, radius-lg, shadow-sm,
-            styled from the same brand tokens as global.css's <code>.card</code>.
+            This box is a shadcn <code>Card</code>: surface color, border, radius-lg (12px), and the
+            two-layer shadow-md, styled from the same brand tokens as global.css's{" "}
+            <code>.card</code>.
           </p>
         </Card>
         <Card>

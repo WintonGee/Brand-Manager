@@ -1,15 +1,18 @@
 footer.site-footer {
+  background: var(--color-band);
+  color: var(--oat-300);
+}
+.site-footer-inner {
   padding-block: var(--space-10);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
 }
 footer.site-footer a {
-  color: var(--color-text-muted);
+  color: var(--color-band-text);
 }
 footer.site-footer a:hover {
-  color: var(--color-primary);
+  color: var(--leaf-300);
 }

@@ -7,7 +7,7 @@ const TRAITS = [
   {
     name: "Grounded",
     description:
-      "The voice stays steady and calm, matching the cerulean palette rather than chasing attention.",
+      "The voice stays steady and calm, matching the pine palette rather than chasing attention.",
   },
   {
     name: "Precise",
@@ -38,8 +38,8 @@ export function VoiceSection() {
       </div>
 
       <p className="essence-quote">
-        "Calm, precise software for daily life, built with engineering rigor and the cool confidence
-        of cerulean and slate."
+        "Calm, precise software for daily life, built with engineering rigor and the steady warmth
+        of pine and oat."
       </p>
 
       <div className="trait-grid">

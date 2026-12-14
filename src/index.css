@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../public/global.css" layer(base);
+@import "../brand/global.css" layer(base);
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -15,9 +15,8 @@
   --color-brand-primary-text: var(--color-primary-text);
   --color-brand-accent: var(--color-accent);
   --color-brand-accent-hover: var(--color-accent-hover);
-  --color-brand-cerulean-100: var(--cerulean-100);
-  --color-brand-slate-100: var(--slate-100);
-  --color-brand-slate-700: var(--slate-700);
+  --color-brand-band: var(--color-band);
+  --color-brand-band-text: var(--color-band-text);
   --color-brand-success-100: var(--success-100);
   --color-brand-success-700: var(--success-700);
   --color-brand-warning-100: var(--warning-100);
@@ -29,6 +28,7 @@
   --color-brand-scrim: var(--color-scrim);
   --color-brand-selection-bg: var(--color-selection-bg);
   --radius-brand-md: var(--radius-md);
+  --radius-brand-lg: var(--radius-lg);
   --radius-brand-full: var(--radius-full);
   --tracking-brand-tight: var(--tracking-tight);
   --tracking-brand-snug: var(--tracking-snug);
@@ -69,6 +69,15 @@ body {
   font-size: var(--text-fluid-3xl);
 }
 
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
 .section-head p {
   margin-top: var(--space-2);
   color: var(--color-text-muted);
@@ -80,16 +89,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  padding: var(--space-2) var(--space-4);
+  font-weight: var(--weight-semibold);
+  min-height: var(--target-min-comfortable);
+  padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
   text-decoration: none;
   color: var(--color-text);
   background: var(--color-surface);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 .chip:hover {
   border-color: var(--color-primary);

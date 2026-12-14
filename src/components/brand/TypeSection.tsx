@@ -8,10 +8,9 @@ export function TypeSection() {
       <div className="section-head">
         <h2>Typography</h2>
         <p>
-          Baloo 2 carries display type — logo, H1, H2, H3. Inter carries body and UI text. JetBrains
-          Mono handles anything code- or number-shaped. (Substituted for the source guideline's Neue
-          Kabel and Acumin Variable Concept, both Adobe-licensed and not portable — see{" "}
-          <a href="/brand.json">brand.json</a> for the full rationale.)
+          Figtree carries display and body: logo, headings, paragraphs, buttons. Lora is the accent
+          serif for pull quotes and taglines. Barlow Condensed sets uppercase labels and eyebrows.
+          JetBrains Mono handles anything code- or number-shaped. Body text tracks at -0.01em.
         </p>
       </div>
 
@@ -71,22 +70,25 @@ export function TypeSection() {
 
       <div className="font-cards">
         <Card>
-          <p className="name">Display — Baloo 2</p>
+          <p className="name">Display and body · Figtree</p>
           <p className="sample-sans" style={{ fontFamily: "var(--font-display)" }}>
             Aa Bb Cc 123
           </p>
-          <p className="weights">
-            400 regular · 500 medium · 600 semibold · 700 bold · 800 extrabold
-          </p>
+          <p className="weights">300 light to 900 black, variable</p>
         </Card>
         <Card>
-          <p className="name">Body / UI — Inter</p>
-          <p className="sample-sans">Aa Bb Cc 123</p>
-          <p className="weights">300 light · 400 regular · 500 medium · 600 semibold</p>
+          <p className="name">Accent serif · Lora</p>
+          <p className="sample-accent">Precise tools for daily life.</p>
+          <p className="weights">400 to 700, roman and italic. Pull quotes and taglines only.</p>
         </Card>
         <Card>
-          <p className="name">Mono — JetBrains Mono</p>
-          <p className="sample-mono">Aa Bb Cc 123 #007BA7</p>
+          <p className="name">Labels · Barlow Condensed</p>
+          <p className="sample-label">Section label</p>
+          <p className="weights">500 · 600 · 700, uppercase with --tracking-caps</p>
+        </Card>
+        <Card>
+          <p className="name">Mono · JetBrains Mono</p>
+          <p className="sample-mono">Aa Bb Cc 123 #0B5C40</p>
           <p className="weights">400 regular · 500 medium · 600 semibold</p>
         </Card>
       </div>

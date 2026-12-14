@@ -18,7 +18,7 @@ describe("versioned css emitter", () => {
   });
 
   it("copies the file byte-for-byte", () => {
-    const source = readFileSync(new URL("public/global.css", root), "utf8");
+    const source = readFileSync(new URL("brand/global.css", root), "utf8");
     const copy = readFileSync(new URL("global.css", outDir), "utf8");
     expect(copy).toBe(source);
   });

@@ -7,8 +7,10 @@ dist/
 # tool caches
 .vitest/
 
-# generated: major-versioned copy of global.css (scripts/build-versioned-css.mjs)
+# generated: current major's copy of brand/global.css (scripts/build-versioned-css.mjs).
+# v3 is frozen and tracked: about 20 deployed consumers link /v3/global.css.
 public/v*/
+!public/v3/
 
 # generated: DTCG token export (scripts/build-dtcg-tokens.mjs)
 public/tokens.json
