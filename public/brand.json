@@ -3,10 +3,10 @@
   "name": "Winton Gee",
   "domain": "wintongee.com",
   "brandKitUrl": "https://brand.wintongee.com",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "lastUpdated": "2026-12-13",
   "browserBaseline": "v4 uses light-dark() and color-mix() (Baseline 2024). Consumers on older browsers should pin v2.",
-  "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. v4 is an original kit: deep pine and leaf greens on warm oat surfaces with a brass highlight, pill-shaped buttons, soft cards, Figtree for display and body, Lora as an accent serif, Barlow Condensed for labels, and the existing fingerprint/swirl mark recolored to match.",
+  "summary": "Personal engineering brand for Winton Gee, an AI/ML engineer who solo-builds a suite of small, focused tools deployed on Cloudflare Workers. v4 is an original kit: deep pine and leaf greens on warm oat surfaces with a brass highlight, pill-shaped buttons, soft cards, Figtree for display and body, Lora as an accent serif, Barlow Condensed for labels, and the a crest logo to match.",
   "usage": {
     "globalCss": "https://brand.wintongee.com/v4/global.css",
     "versions": {
@@ -62,7 +62,7 @@
     "registry": "https://brand.wintongee.com/r/index.json — the installable registry. brand-tokens carries the design tokens; landing-hero, stat-row, dashboard-shell, and data-table are page-level blocks. Install any of them with `npx shadcn add https://brand.wintongee.com/r/<name>.json`."
   },
   "logo": {
-    "concept": "A compass-drawn fingerprint/swirl icon built entirely from rounded line segments, used standalone with no wordmark baked into the artwork. Supplied as raster (PNG) artwork only, in five v4 colorways: pine (primary, for light surfaces), oat (near-white, for dark surfaces and the pine band), plus leaf, brass, and ink as accent variants. On the page it is always paired live with the 'Winton Gee' wordmark set in Figtree (HTML text, not baked into the image) rather than a combined lockup file.",
+    "concept": "A crest: a shield holding the initials W and G divided by a chevron, topped by a crown, flanked by two snakes and enclosed in a ring. Supplied as raster (PNG) artwork only, in five v4 colorways: pine (primary, for light surfaces), oat (near-white, for dark surfaces and the pine band), plus leaf, brass, and ink as accent variants. Favicons use only the initials and chevron. On the page it is paired live with the 'Winton Gee' wordmark set in Figtree (HTML text, not baked into the image).",
     "assets": {
       "markPng": "https://brand.wintongee.com/logo-mark-pine.png",
       "markDarkPng": "https://brand.wintongee.com/logo-mark-oat.png",
@@ -75,8 +75,8 @@
     },
     "clearspace": "Equal to the mark's height, on all sides, minimum.",
     "minSize": {
-      "mark": "40px",
-      "note": "The mark's linework is fine and detailed; below ~40px it degrades into an illegible blur, higher than a typical monogram's minimum."
+      "mark": "48px",
+      "note": "Below 48px the crown, snakes and inner shield line blur together. Under that size use the favicon, which keeps only the initials and chevron."
     },
     "usageDos": [
       "Use the pine mark on white or oat backgrounds.",
@@ -87,7 +87,7 @@
     "usageDonts": [
       "Recolor the mark outside the five provided colorways (pine, oat, leaf, brass, ink).",
       "Stretch, skew, rotate, or add drop shadows and outlines.",
-      "Place the mark below ~40px where the linework becomes illegible.",
+      "Place the crest below 48px where the linework becomes illegible.",
       "Place the brass mark on a light background: it is decorative and falls under 3:1 there."
     ]
   },
@@ -523,7 +523,7 @@
   },
   "generatedWith": {
     "colorSystem": "OKLCH scale generation + WCAG contrast validation, computed directly (not model-generated) from the anchor hex values listed in color.model. Contrast is re-asserted on every test run.",
-    "logoSource": "Icon-only mark supplied as 512px RGBA PNG artwork; the v4 colorways are recolors of the same artwork with alpha preserved. No vector source exists, so no SVG lockup exists in this kit.",
+    "logoSource": "The crest artwork in brand/crest-source.png. The v4 colorways, favicons and icons are cut from it by scripts/build-logo.py.",
     "fonts": "All four faces are open-license Google Fonts, chosen so every consumer can load the kit with one public URL.",
     "voiceCopy": "Unchanged from the prior kit apart from palette references: grounded in facts about the existing wintongee.com site and project suite."
   }

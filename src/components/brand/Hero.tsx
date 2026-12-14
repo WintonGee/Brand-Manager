@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <header className="hero">
       <div className="hero-inner container">
-        <img className="hero-mark" src="/logo-mark-oat.png" width={88} height={88} alt="" />
+        <img className="hero-mark" src="/logo-mark-oat.png" width={128} height={128} alt="" />
         <p className="eyebrow">Brand kit · v4</p>
         <h1 className="wordmark">Winton Gee</h1>
         <p className="tagline">Precise tools for daily life.</p>
@@ -29,7 +29,7 @@ export function Hero() {
             className="chip"
             href="https://github.com/WintonGee/Brand-Manager/blob/main/CHANGELOG.md"
           >
-            <strong>v4.0.0</strong> changelog
+            <strong>v4.1.0</strong> changelog
           </a>
         </div>
 

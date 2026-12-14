@@ -4,6 +4,13 @@ All notable changes to this project, the default brand kit for wintongee.com pro
 
 The format follows Keep a Changelog, and this project uses semantic versioning.
 
+## [4.1.0] - 2026-12-13
+
+### Changed
+
+- The mark is now a crest: a crowned shield with the initials W and G and two snakes. The `logo-mark-*.png` colorways, favicons other than `favicon-32.png`, app icons, and `og-image.png` use it. `scripts/build-logo.py` cuts them from `brand/crest-source.png`.
+- Minimum mark size is 48px. Favicons use only the initials and chevron.
+
 ## [4.0.0] - 2026-12-13
 
 A new, original visual identity: deep greens on warm oat surfaces. Pin `/v4/global.css` to adopt it.
